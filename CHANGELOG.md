@@ -1,5 +1,58 @@
 # Changelog
 
+## 176.0 — 2026-11-11
+
+### Fixed
+- **Zone sky-view factor.** The mean sky-view factor of a ground zone is now sampled on the cells of that zone (150 cells per zone, stratified at random with a fixed seed, 9 × 36 rays). The earlier sample over-represented the outer strip of the field and gave zone values 0.004–0.033 too high, which lowered the light reduction of the crop area by up to 1.8 points.
+- **Gable roofs with a checkerboard of modules.** The shadow polygons of the second roof side now follow the mirrored checkerboard pattern. Zone and field means were nearly right before; the shading map of single cells was not.
+- Both errors were found by ray tracing complete layouts with RADIANCE. The energy results are unchanged.
+
+## 175.0 — 2026-11-03
+
+### Changed
+- Heat-map cells that cross a zone or field edge are cut into rectangles, each with its own zone and shading factor, so zone means no longer depend on the grid size. The CSV export lists the zone shares of every cell.
+
+## 174.0 — 2026-10-28
+
+### Fixed
+- Virtual sensors: swapped start and end hours are handled, with a message when the time window has no daylight.
+- A typed raster extent switches the preset to Custom and is kept when a project is loaded.
+- Heat-map image captions follow the interface language and show the hour window of the month.
+- The obstacle and sensor panels state the axis directions (+x = west, +z = south for azimuth 0).
+
+## 172.0–173.0 — 2026-10-27
+
+### Added
+- **Obstacles.** Buildings, walls, posts and beams can be entered as boxes or grids of boxes. They shade the ground and the modules, hide sky from the ground and from the rear of the modules, and are saved with the project.
+- **Reflection from obstacle faces.** Faces with a reflectance above zero return light to the ground and to virtual sensors (one diffuse bounce).
+
+## 169.0–171.0 — 2026-10-22 to 2026-10-26
+
+### Changed
+- Project files are self-contained: they store the climatology, the hourly data and a description of the source (title, reference, assumptions).
+- Sun-path arcs are hidden by default.
+
+### Fixed
+- English text for the height labels of the 3-D view.
+
+## 167.0–168.0 — 2026-10-21
+
+### Added
+- Hourly-data day model: NASA POWER hourly data of one year, or a CSV file, summarised as five day types per month.
+- System losses can be entered item by item.
+- The polygon-area heat map runs in background workers with a progress bar, the remaining time and a cancel button; the results are identical.
+
+## 165.0–166.0 — 2026-10-20 to 2026-10-21
+
+### Added
+- Calculation presets Quick, Standard and Detailed, which set the grid, the time step, the rear-irradiance level and the day model together.
+
+## 159.0–164.0 — 2026-10-18 to 2026-10-19
+
+### Added
+- **Virtual sensors.** Sensors can be placed at any position and height, singly or on a transect, and report the beam transmission, the sky-view factor, the light reduction and the daily light integral for a date range; they are saved with the project.
+- Documentation: step-by-step figures with one worked example for the shading, the crop light, the module irradiance and the sensors, and a redrawn system architecture.
+
 ## 158.0 — 2026-10-18
 
 ### Changed

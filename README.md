@@ -77,7 +77,7 @@ The model is **verified** against analytical and independent software references
 
 If you use this software, please cite it (see `CITATION.cff`):
 
-> Sa-ard, T. (2026). *Agri-PV Geometric Simulator* (version 158.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23450984
+> Sa-ard, T. (2026). *Agri-PV Geometric Simulator* (version 176.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23450984
 
 ## AI assistance
 

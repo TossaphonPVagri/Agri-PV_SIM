@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Project: Agri-PV Geometric Simulator v174.0 (c) 2026 Tossaphon Sa-ard, MIT License -->
+<!-- Project: Agri-PV Geometric Simulator v176.0 (c) 2026 Tossaphon Sa-ard, MIT License -->
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,7 @@
       "url": "https://tossaphonpvagri.github.io/Agri-PV_SIM/",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web browser",
-      "softwareVersion": "174.0",
+      "softwareVersion": "176.0",
       "inLanguage": ["th", "en"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -2554,7 +2554,7 @@
 <body>
 
 <div class="dashboard-wrapper">
-    <h2 style="margin-top:0; color:var(--ink); font-size: 20px;">Agri-PV Geometric Simulator v174.0</h2>
+    <h2 style="margin-top:0; color:var(--ink); font-size: 20px;">Agri-PV Geometric Simulator v176.0</h2>
 
     <div class="ux-toolbar" id="ux-toolbar">
         <div>
@@ -3640,7 +3640,7 @@
             <div class="math-box" style="margin:0; border-left-color:var(--line-2);"><div style="color:var(--ink-3); font-size:11px;">ขนาดกริด / จำนวนเซลล์ (Grid / Cells)</div><div id="summary-grid-meta" style="font-size:13px; color:var(--ink); font-weight:700;">-</div></div>
         </div>
         <div id="heatmap-summary-note" style="font-size:11px; color:var(--ink-3); margin-top:10px;">
-            สรุปนี้จะอัปเดตหลังจากคำนวณ Heatmap โดยใช้กริดคงที่ เซลล์ขอบที่ถ่วงน้ำหนักตามพื้นที่จริง และวิธีคำนวณเชิงพื้นที่ที่เลือก
+            สรุปนี้จะอัปเดตหลังจากคำนวณ Heatmap โดยใช้กริดคงที่ เซลล์ขอบที่ถ่วงน้ำหนักตามพื้นที่จริง เซลล์ที่คร่อมขอบโซนแบ่งตามขอบโซน และวิธีคำนวณเชิงพื้นที่ที่เลือก
         </div>
         <div class="total-zone-selector total-zone-selector-summary" id="total-zone-selector">
                                 <span class="total-zone-title">โซนที่นำมาคิดค่า Total Area-weighted</span>
@@ -4018,7 +4018,7 @@
                 <span class="eq-line">SF<sub>zone,t</sub> = [Σ S<sub>i,t</sub>A<sub>i</sub>] / [Σ A<sub>i</sub>] × 100 &nbsp;&nbsp;เมื่อ i ∈ zone</span>
                 <span class="eq-line">SF<sub>zone,month</sub> = [Σ SF<sub>zone,t</sub> w<sub>t</sub>] / [Σ w<sub>t</sub>] &nbsp;&nbsp;(w<sub>t</sub> ตามสมการที่ 4)</span>
             </div>
-            <span class="math-note">เซลล์ภายในใช้ขนาดตาม Heatmap Grid Size ส่วนเซลล์ที่อยู่บริเวณขอบโครงการจะถูกตัดตามขอบเขตจริงและถ่วงน้ำหนักด้วยพื้นที่ A<sub>i</sub> จึงลดความคลาดเคลื่อนจากเซลล์ขอบ</span><div class="math-ref" style="font-size:10.5px; color:var(--ink-3); margin-top:5px; font-style:italic;">อ้างอิง (Ref.): การรวมถ่วงน้ำหนักพื้นที่ของการศึกษานี้ (area-weighted aggregation)</div>
+            <span class="math-note">เซลล์ภายในใช้ขนาดตาม Heatmap Grid Size ส่วนเซลล์ที่อยู่บริเวณขอบโครงการจะถูกตัดตามขอบเขตจริงและถ่วงน้ำหนักด้วยพื้นที่ A<sub>i</sub> จึงลดความคลาดเคลื่อนจากเซลล์ขอบ</span><span class="math-note">เซลล์ที่คร่อมขอบโซน (เช่น ขอบรอยแผงกับช่องว่างระหว่างแถว) ถูกแบ่งเป็นชิ้นตามขอบโซน แต่ละชิ้นนับเข้าโซนของตัวเองพร้อมค่าร่มเงาของชิ้นนั้น ค่าเฉลี่ยรายโซนจึงไม่ขึ้นกับตำแหน่งจุดกึ่งกลางเซลล์ (V175)</span><div class="math-ref" style="font-size:10.5px; color:var(--ink-3); margin-top:5px; font-style:italic;">อ้างอิง (Ref.): การรวมถ่วงน้ำหนักพื้นที่ของการศึกษานี้ (area-weighted aggregation)</div>
         </div>
 
         <div class="math-box">
@@ -4910,7 +4910,7 @@
 
     // ---- header: name, version, project + language/theme controls, docs button
     const header = make('header', 'app-header',
-        '<div class="app-brand"><div class="app-title">Agri-PV Geometric Simulator<span class="app-ver">v174.0 · Community edition</span></div>' +
+        '<div class="app-brand"><div class="app-title">Agri-PV Geometric Simulator<span class="app-ver">v176.0 · Community edition</span></div>' +
         '<div class="app-sub">ร่มเงาบนพื้น แสงสำหรับพืช และพลังงานไฟฟ้าของระบบ Agri-PV จากแบบจำลอง 3 มิติ</div></div>' +
         '<div class="app-actions"></div>');
     const actions = header.querySelector('.app-actions');
@@ -5042,7 +5042,7 @@
 
     // ---- footer
     wrap.appendChild(make('footer', 'app-footer',
-        'Agri-PV Geometric Simulator v174.0 · © 2026 Tossaphon Sa-ard · MIT License'));
+        'Agri-PV Geometric Simulator v176.0 · © 2026 Tossaphon Sa-ard · MIT License'));
 
     // ---- tab switching (remembered per browser)
     const KEY = 'agriPVStep';
@@ -5635,7 +5635,7 @@
                 <span class="eq-line">SF<sub>zone,t</sub> = [Σ S<sub>i,t</sub>A<sub>i</sub>] / [Σ A<sub>i</sub>] × 100 &nbsp;&nbsp;for i ∈ zone</span>
                 <span class="eq-line">SF<sub>zone,month</sub> = [Σ SF<sub>zone,t</sub> w<sub>t</sub>] / [Σ w<sub>t</sub>] &nbsp;&nbsp;(w<sub>t</sub> as in Equation 4)</span>
             </div>
-            <span class="math-note">Interior cells have the heat-map grid size; cells at the project edge are clipped to the actual boundary and weighted by their area A<sub>i</sub>, which reduces the error from edge cells.</span><div class="math-ref" style="font-size:10.5px; color:var(--ink-3); margin-top:5px; font-style:italic;">Ref.: area-weighted aggregation (this study)</div>
+            <span class="math-note">Interior cells have the heat-map grid size; cells at the project edge are clipped to the actual boundary and weighted by their area A<sub>i</sub>, which reduces the error from edge cells.</span><span class="math-note">A cell that crosses a zone edge (for example the edge of a module footprint and the lane between rows) is cut along the zone edges; each piece counts in its own zone with its own shading, so the zone means do not depend on where a cell centre falls (V175).</span><div class="math-ref" style="font-size:10.5px; color:var(--ink-3); margin-top:5px; font-style:italic;">Ref.: area-weighted aggregation (this study)</div>
         </div>
 
         <div class="math-box">
@@ -5793,7 +5793,7 @@
     brand.appendChild(no);
     const update = () => {
         const i = Math.max(0, tabs.findIndex(t => t.classList.contains('active')));
-        no.textContent = `SHEET ${String(i + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')} · REV 174`;
+        no.textContent = `SHEET ${String(i + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')} · REV 176`;
     };
     tabs.forEach(t => t.addEventListener('click', () => setTimeout(update, 0)));
     update();
@@ -5950,7 +5950,7 @@ window.startAgriPV = function() {
         ['ใช้คำนวณรอยฉายบนพื้นของแผง โดยเฉพาะกรณีแผงเอียงมากหรือ Tilt = 90°', 'Used to calculate the panel ground projection, especially for steep tilt or Tilt = 90°.'],
         ['กาง (Expand)', 'Expand'], ['พับ (Collapse)', 'Collapse'],
         ['ยังไม่ได้คำนวณ (Not calculated)', 'Not calculated'], ['ยังไม่ได้คำนวณตาราง (Not calculated)', 'Not calculated'],
-        ['สรุปนี้จะอัปเดตหลังจากคำนวณ Heatmap โดยใช้กริดคงที่ เซลล์ขอบที่ถ่วงน้ำหนักตามพื้นที่จริง และวิธีคำนวณเชิงพื้นที่ที่เลือก', 'This summary updates after heatmap calculation using a fixed grid, area-weighted edge cells, and the selected spatial method.'],
+        ['สรุปนี้จะอัปเดตหลังจากคำนวณ Heatmap โดยใช้กริดคงที่ เซลล์ขอบที่ถ่วงน้ำหนักตามพื้นที่จริง เซลล์ที่คร่อมขอบโซนแบ่งตามขอบโซน และวิธีคำนวณเชิงพื้นที่ที่เลือก', 'This summary updates after heatmap calculation using a fixed grid, area-weighted edge cells, cells split along zone edges and the selected spatial method.'],
         ['ตารางที่ 2: โปรไฟล์อัตราร่มเงารายชั่วโมง (Hourly Shading Profile)', 'Table 2: Hourly Shading Profile'],
         ['เดือน', 'Month'],
         ['ช่วงเวลาคำนวณ', 'Time Range'],
@@ -6800,6 +6800,7 @@ window.startAgriPV = function() {
         ['โดย α คือมุมเงยดวงอาทิตย์, φ คือละติจูด และ δ คือ Solar Declination ค่ามุมเหล่านี้ใช้กำหนดทิศทางรังสีสำหรับภาพ 3D, Heatmap และตารางร่มเงา', 'α is solar altitude, φ is latitude, and δ is solar declination. These angles define the ray direction for the 3D view, heatmap, and shading tables.'],
         ['โดย Dbrown คือความลึกของพื้นที่ใต้แนวติดตั้งแผงบนพื้น, Dpanel คือความลึกของแผงตามแนวเอียง, Tpanel คือความหนาแผง และ β คือมุมเอียงของแผง สำหรับโหมดโรงเรือนหลังคาจั่ว ค่า Gridge และ Geave ใช้ขยายขอบเขตหลังคา/โครงสร้าง แต่ Brown Zone ยังคงนับเฉพาะรอยฉายของแผงที่ติดตั้งจริงเท่านั้น', 'D<sub>brown</sub> is the depth of ground area beneath the installed panel alignment, D<sub>panel</sub> is the panel depth along the tilted plane, T<sub>panel</sub> is the module thickness, and β is the panel tilt angle. In gable greenhouse mode, G<sub>ridge</sub> and G<sub>eave</sub> expand the roof or structural envelope, but Brown Zone still counts only the footprint of actually installed panels.'],
         ['โดย Si,t คือสัดส่วนร่มเงาของเซลล์ i ณ เวลา t และใช้ sin(αt) เป็นน้ำหนัก เพื่อให้ช่วงเวลาที่ดวงอาทิตย์อยู่สูงมีผลต่อค่าเฉลี่ยมากกว่าช่วงมุมต่ำมาก', 'S<sub>i,t</sub> is the shaded fraction of cell i at time t, and sin(α<sub>t</sub>) is used as a weight so that periods with higher solar altitude contribute more to the average than very low-angle periods.'],
+        ['เซลล์ที่คร่อมขอบโซน (เช่น ขอบรอยแผงกับช่องว่างระหว่างแถว) ถูกแบ่งเป็นชิ้นตามขอบโซน แต่ละชิ้นนับเข้าโซนของตัวเองพร้อมค่าร่มเงาของชิ้นนั้น ค่าเฉลี่ยรายโซนจึงไม่ขึ้นกับตำแหน่งจุดกึ่งกลางเซลล์ (V175)', 'A cell that crosses a zone edge (for example the edge of a module footprint and the lane between rows) is cut along the zone edges; each piece counts in its own zone with its own shading, so the zone means do not depend on where a cell centre falls (V175).'],
         ['เซลล์ภายในใช้ขนาดตาม Heatmap Grid Size ส่วนเซลล์ที่อยู่บริเวณขอบโครงการจะถูกตัดตามขอบเขตจริงและถ่วงน้ำหนักด้วยพื้นที่ Ai จึงลดความคลาดเคลื่อนจากเซลล์ขอบ', 'Interior cells use the selected Heatmap Grid Size. Cells along the project boundary are clipped to the actual boundary and weighted by their true area A<sub>i</sub>, reducing edge-cell error.'],
         ['Total Shading Factor เป็นค่าเฉลี่ยแบบถ่วงน้ำหนักพื้นที่ของเซลล์ในโซนที่ผู้ใช้เลือกให้เป็นพื้นที่วิเคราะห์รวม ไม่ใช่ผลบวกของเปอร์เซ็นต์ Brown, Green, Cyan และ Aperture', 'Total Shading Factor is an area-weighted average across all cells inside the project boundary; it is not the sum of Brown, Green, Cyan, and Aperture percentages.'],
         ['สมการนี้ใช้ประเมินการบังกันระหว่างแถวบนระนาบแผง โดย Arel คือมุมทิศสัมพัทธ์ระหว่างแนวระนาบแผงกับทิศดวงอาทิตย์ และ βeff คือมุมเอียงที่พิจารณาทิศรับแสงของแผง ค่านี้ไม่ใช่ค่าเดียวกับ Heatmap บนพื้นดิน', 'This equation estimates row-to-row mutual shading on the panel plane. A<sub>rel</sub> is the relative azimuth angle between the panel plane and solar direction, and β<sub>eff</sub> is the effective tilt considering the panel receiving side. This value is not the same as the ground heatmap.']
@@ -8879,7 +8880,12 @@ window.startAgriPV = function() {
 
     // Area-weighted geometric SVF per ground zone over a representative sample of the
     // rendered field. Cached until the model rebuilds (cachedZoneSVF reset in update()).
-    function computeZoneSVFProfile(maxSamples = 350) {
+    // V176: every zone is sampled on its own. Its cells are taken in grid order, cut into perZone equal strata and one cell is
+    // drawn at random in each (fixed seed, so a layout always gives the same value); zone mean = area-weighted mean of the drawn
+    // cells, 'All' = area-weighted mean of the zones. Up to V175 every s-th cell from the first column and row was used, which
+    // over-represented the outermost strip of the field (zone SVF 0.004-0.033 too high against ray tracing). Each drawn cell uses
+    // 9 x 36 rays (the 144-ray default was 0.013 low on average in the lanes of ground-mounted rows).
+    function computeZoneSVFProfile(perZone = 150) {
         if (!baseGround || !baseGround.geometry || !panelMeshes.length) return null;
         projectGroup.updateMatrixWorld(true);
         const totalW = baseGround.geometry.parameters.width || 1;
@@ -8888,24 +8894,36 @@ window.startAgriPV = function() {
         const bounds = getRenderedGroundBounds(totalW, totalD, offsetZ);
         const gridSize = Math.max(0.25, parseFloat(document.getElementById('heatmap-grid')?.value || '1'));
         const spec = getFixedGridSpec(bounds, gridSize);
-        const stride = Math.max(1, Math.ceil(Math.sqrt((spec.nx * spec.nz) / maxSamples)));
-        const acc = { Brown: {s:0,a:0}, Green: {s:0,a:0}, Cyan: {s:0,a:0}, Aperture: {s:0,a:0}, All: {s:0,a:0} };
-        for (let ix = 0; ix < spec.nx; ix += stride) {
-            for (let iz = 0; iz < spec.nz; iz += stride) {
+        const boxes = obstacleMeshes.length ? obstacleBoxes() : null;   // V172
+        const lists = { Brown: [], Green: [], Cyan: [], Aperture: [] };
+        for (let ix = 0; ix < spec.nx; ix++) {
+            for (let iz = 0; iz < spec.nz; iz++) {
                 const cell = getFixedGridCell(bounds, spec.grid, ix, iz);
                 if (cell.area <= 0) continue;
                 const zone = classifyGroundZoneAtPoint(cell.x, cell.z, totalW, totalD, offsetZ);
                 if (zone === 'Outside') continue;
-                if (obstacleMeshes.length && pointInObstacleFootprint(cell.x, cell.z, obstacleBoxes())) continue;   // V172
+                if (boxes && pointInObstacleFootprint(cell.x, cell.z, boxes)) continue;
                 const key = (zone === 'Ground') ? 'Green' : zone;
-                if (!acc[key]) continue;
-                const svf = computeGeometricSVFAtPoint(cell.x, cell.z);
-                acc[key].s += svf * cell.area; acc[key].a += cell.area;
-                acc.All.s += svf * cell.area; acc.All.a += cell.area;
+                if (lists[key]) lists[key].push(cell);
             }
         }
-        const out = {};
-        Object.keys(acc).forEach(k => { out[k] = acc[k].a > 0 ? acc[k].s / acc[k].a : null; });
+        let seed = 12345 >>> 0;
+        const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        const out = { Brown: null, Green: null, Cyan: null, Aperture: null, All: null };
+        let allS = 0, allA = 0;
+        Object.keys(lists).forEach(key => {
+            const L = lists[key], n = L.length;
+            if (!n) return;
+            const k = Math.min(perZone, n);
+            let s = 0, a = 0, zoneArea = 0;
+            L.forEach(c => { zoneArea += c.area; });
+            for (let j = 0; j < k; j++) {
+                const c = L[Math.min(n - 1, Math.floor((j + rnd()) * n / k))];
+                s += computeGeometricSVFAtPoint(c.x, c.z, 9, 36) * c.area; a += c.area;   // 324 rays: the 6 x 24 default leaves a bias of up to -0.013 in narrow lanes
+            }
+            if (a > 0) { out[key] = s / a; allS += out[key] * zoneArea; allA += zoneArea; }
+        });
+        out.All = allA > 0 ? allS / allA : null;
         return out;
     }
 
@@ -11632,7 +11650,13 @@ window.startAgriPV = function() {
         const pitchZ = moduleD + MODULE_GAP_Y;
         for (let mx = 0; mx < nx; mx++) {
             for (let my = 0; my < ny; my++) {
-                const present = isPanelPresent(mx, my, isCheckerboard, checkerShiftMode, rowOffset, sideOffset);
+                // V176: gable side B (sideOffset 1) is built by makePanelShadowPolygons in a frame turned 180 deg about the vertical and
+                // mirrored back (x, z -> -x, -z), whereas the 3-D modules of side B keep the module order of side A. The index is mirrored
+                // here so that the shadow polygons, the footprint export and the 3-D modules have the same installed/skipped pattern
+                // (up to V175 the 'repeat_gable' pattern of side B was shifted by one module in the polygons).
+                const present = sideOffset === 1
+                    ? isPanelPresent(nx - 1 - mx, ny - 1 - my, isCheckerboard, checkerShiftMode, rowOffset, sideOffset)
+                    : isPanelPresent(mx, my, isCheckerboard, checkerShiftMode, rowOffset, sideOffset);
                 if (present === wantPanels) {
                     const x1 = -tableW/2 + mx * pitchX;
                     const z1 = -pDepth/2 + my * pitchZ;
@@ -12975,7 +12999,7 @@ window.startAgriPV = function() {
         const projectName = (document.getElementById('project-name')?.value || '').trim();
         return {
             app: 'Agri-PV Geometric Simulator',
-            version: 'v174.0',
+            version: 'v176.0',
             projectName,
             savedAt: new Date().toISOString(),
             theme: (typeof agriPVThemeMode !== 'undefined') ? agriPVThemeMode : 'dark',
@@ -13989,14 +14013,18 @@ window.startAgriPV = function() {
         (cellResults || []).forEach(r => {
             const area = Math.max(0, r.area || ((r.cellW || lastHeatmapCellW || 0) * (r.cellD || lastHeatmapCellD || 0)));
             if (area <= 0) return;
-            const zone = (r.zoneType === 'Ground') ? 'Green' : (r.zoneType || 'Green');
-            if (!stats[zone]) stats[zone] = {area:0, weighted:0};
-            stats[zone].area += area;
-            stats[zone].weighted += (r.sf || 0) * area;
-            if (isZoneIncludedInTotal(zone)) {
-                stats.All.area += area;
-                stats.All.weighted += (r.sf || 0) * area;
-            }
+            // V175: a cell cut along zone edges contributes each piece to its own zone
+            const parts = (r.zoneParts && r.zoneParts.length) ? r.zoneParts : [{ zone: r.zoneType, area, sf: r.sf || 0 }];
+            parts.forEach(p => {
+                const zone = (p.zone === 'Ground') ? 'Green' : (p.zone || 'Green');
+                if (!stats[zone]) stats[zone] = {area:0, weighted:0};
+                stats[zone].area += p.area;
+                stats[zone].weighted += (p.sf || 0) * p.area;
+                if (isZoneIncludedInTotal(zone)) {
+                    stats.All.area += p.area;
+                    stats.All.weighted += (p.sf || 0) * p.area;
+                }
+            });
         });
 
         Object.keys(stats).forEach(k => {
@@ -14028,7 +14056,7 @@ window.startAgriPV = function() {
             if (aperture) aperture.textContent = '-';
             if (range) range.textContent = '-';
             if (meta) meta.textContent = '-';
-            if (note) note.textContent = 'สรุปนี้จะอัปเดตหลังจากคำนวณ Heatmap โดยใช้กริดคงที่ เซลล์ขอบที่ถ่วงน้ำหนักตามพื้นที่จริง และวิธีคำนวณเชิงพื้นที่ที่เลือก';
+            if (note) note.textContent = 'สรุปนี้จะอัปเดตหลังจากคำนวณ Heatmap โดยใช้กริดคงที่ เซลล์ขอบที่ถ่วงน้ำหนักตามพื้นที่จริง เซลล์ที่คร่อมขอบโซนแบ่งตามขอบโซน และวิธีคำนวณเชิงพื้นที่ที่เลือก';
             return;
         }
 
@@ -14294,7 +14322,7 @@ window.startAgriPV = function() {
 
         box.innerHTML = `
             <div style="font-weight:700; color:var(--accent); margin-bottom:5px;">Cell Inspector</div>
-            <div>Zone: <b>${zoneDisplayName(cell.zoneType)}</b></div>
+            <div>Zone: <b>${zoneDisplayName(cell.zoneType)}</b>${(cell.zoneParts && cell.zoneParts.length) ? ' · ' + cell.zoneParts.map(p => `${zoneDisplayName(p.zone)} ${(p.area / Math.max(1e-12, cell.area || 0) * 100).toFixed(0)}% (${(p.sf * 100).toFixed(1)}%)`).join(', ') : ''}</div>
             <div>x=${cell.x.toFixed(3)} m, z=${cell.z.toFixed(3)} m | size=${(cell.cellW || 0).toFixed(3)}×${(cell.cellD || 0).toFixed(3)} m | area=${(cell.area || 0).toFixed(3)} m²</div>
             <div>Method: <b>${lastHeatmapMeta?.spatialMethodLabel || 'Center Raycast'} | ${lastHeatmapMeta?.calcStrategyLabel || 'Full Layout'}</b></div>
             <div>Monthly weighted SF: <b>${((cell.sf || 0) * 100).toFixed(1)}%</b> | Time-step count SF: ${unweightedPct.toFixed(1)}%</div>
@@ -14454,6 +14482,53 @@ window.startAgriPV = function() {
         // V168: the beam shading of the cells (sfArr, index ix·nz + iz) comes from Web Workers or from this thread;
         // finishHeatmap builds the cells, zones, meshes and summary in the same order either way.
         const nzc = spec.nz;
+
+        // V175: a cell that crosses the edge of a zone rectangle or of the field is cut along those edges; each piece keeps the zone
+        // of its own centre and its own beam shading (same method), so zone means no longer depend on where a cell centre falls.
+        // The zone rectangles are axis-aligned in the layout frame, so the pieces are exact.
+        const zoneRectsV175 = groundZoneMeshes.filter(m => m && m.geometry && m.geometry.parameters && ['Brown', 'Aperture', 'Cyan'].includes(m.userData.zoneType)).map(m => {
+            const w = m.geometry.parameters.width || 0, d = m.geometry.parameters.height || 0;
+            return { x1: m.position.x - w / 2, x2: m.position.x + w / 2, z1: m.position.z - d / 2, z2: m.position.z + d / 2 };
+        });
+        const fieldEdgesV175 = { x: [-totalW / 2, totalW / 2], z: [offsetZ - totalD / 2, offsetZ + totalD / 2] };
+        const zoneBucketsV175 = new Map();
+        zoneRectsV175.forEach(r => {
+            const i1 = Math.max(0, Math.floor((r.x1 - bounds.xMin) / spec.grid)), i2 = Math.min(spec.nx - 1, Math.floor((r.x2 - bounds.xMin) / spec.grid));
+            const j1 = Math.max(0, Math.floor((r.z1 - bounds.zMin) / spec.grid)), j2 = Math.min(nzc - 1, Math.floor((r.z2 - bounds.zMin) / spec.grid));
+            for (let i = i1; i <= i2; i++) for (let j = j1; j <= j2; j++) {
+                const key = i * nzc + j; let a = zoneBucketsV175.get(key); if (!a) zoneBucketsV175.set(key, a = []); a.push(r);
+            }
+        });
+        const zonePartsV175 = (cellInfo, ix, iz, obBoxes) => {
+            const xs = [cellInfo.x1, cellInfo.x2], zs = [cellInfo.z1, cellInfo.z2];
+            const cut = (arr, v, a, b) => { if (v > a + 1e-6 && v < b - 1e-6 && !arr.some(u => Math.abs(u - v) < 1e-6)) arr.push(v); };
+            (zoneBucketsV175.get(ix * nzc + iz) || []).forEach(r => {
+                cut(xs, r.x1, cellInfo.x1, cellInfo.x2); cut(xs, r.x2, cellInfo.x1, cellInfo.x2);
+                cut(zs, r.z1, cellInfo.z1, cellInfo.z2); cut(zs, r.z2, cellInfo.z1, cellInfo.z2);
+            });
+            fieldEdgesV175.x.forEach(v => cut(xs, v, cellInfo.x1, cellInfo.x2)); fieldEdgesV175.z.forEach(v => cut(zs, v, cellInfo.z1, cellInfo.z2));
+            if (xs.length === 2 && zs.length === 2) return null;                       // no edge inside the cell
+            if ((xs.length - 1) * (zs.length - 1) > 400) return null;                  // pathological layouts: keep the cell-centre zone
+            xs.sort((a, b) => a - b); zs.sort((a, b) => a - b);
+            const pieces = [];
+            for (let a = 0; a + 1 < xs.length; a++) for (let b = 0; b + 1 < zs.length; b++) {
+                const p = { x1: xs[a], x2: xs[a + 1], z1: zs[b], z2: zs[b + 1] };
+                p.w = p.x2 - p.x1; p.d = p.z2 - p.z1; p.area = p.w * p.d; p.x = (p.x1 + p.x2) / 2; p.z = (p.z1 + p.z2) / 2;
+                if (p.area <= 1e-9) continue;
+                if (obBoxes.length && pointInObstacleFootprint(p.x, p.z, obBoxes)) continue;
+                p.zone = classifyGroundZoneAtPoint(p.x, p.z, totalW, totalD, offsetZ);
+                pieces.push(p);
+            }
+            if (!pieces.length || pieces.every(p => p.zone === pieces[0].zone)) return null;
+            const parts = {};
+            pieces.forEach(p => {
+                let sh = 0;
+                for (let ti = 0; ti < times.length; ti++) sh += shadowFractionForCell(p, times[ti], spatialMethod) * times[ti].w;
+                const q = parts[p.zone] || (parts[p.zone] = { zone: p.zone, area: 0, s: 0 });
+                q.area += p.area; q.s += (sh / wSum) * p.area;
+            });
+            return Object.values(parts).map(q => ({ zone: q.zone, area: q.area, sf: q.area > 0 ? q.s / q.area : 0 }));
+        };
         const finishHeatmap = (sfArr) => {
         const cellResults = [];
         const obBoxes = obstacleBoxes();   // V172
@@ -14477,7 +14552,8 @@ window.startAgriPV = function() {
                     x, z, sf, zoneType,
                     cellW: cellInfo.w,
                     cellD: cellInfo.d,
-                    area: cellInfo.area
+                    area: cellInfo.area,
+                    zoneParts: zonePartsV175(cellInfo, ix, iz, obBoxes)   // V175: pieces of a cell that crosses a zone edge (null otherwise)
                 });
             }
         }
@@ -15332,7 +15408,7 @@ window.startAgriPV = function() {
             if (!proceed) return;
         }
 
-        let csvContent = "\uFEFFAgri-PV Geometric Simulator v174.0\nรายงานผลการวิเคราะห์อัตราร่มเงา (Shading Analysis Report)\nActual finite layout + solar time correction + Brown Zone ground-footprint method + hybrid spatial method\n";
+        let csvContent = "\uFEFFAgri-PV Geometric Simulator v176.0\nรายงานผลการวิเคราะห์อัตราร่มเงา (Shading Analysis Report)\nActual finite layout + solar time correction + Brown Zone ground-footprint method + hybrid spatial method\n";
         csvContent += `วันที่ส่งออก: ${new Date().toLocaleString(agriPVLanguageMode === 'en' ? 'en-GB' : 'th-TH')}\n\n`;
         
         const structTypeEl = document.getElementById('struct-type');
