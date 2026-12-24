@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Project: Agri-PV Geometric Simulator v182.0 (c) 2026 Tossaphon Sa-ard, MIT License -->
+<!-- Project: Agri-PV Geometric Simulator v183.0 (c) 2026 Tossaphon Sa-ard, MIT License -->
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,7 @@
       "url": "https://tossaphonpvagri.github.io/Agri-PV_SIM/",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web browser",
-      "softwareVersion": "182.0",
+      "softwareVersion": "183.0",
       "inLanguage": ["th", "en"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -2578,7 +2578,7 @@
 <body>
 
 <div class="dashboard-wrapper">
-    <h2 style="margin-top:0; color:var(--ink); font-size: 20px;">Agri-PV Geometric Simulator v182.0</h2>
+    <h2 style="margin-top:0; color:var(--ink); font-size: 20px;">Agri-PV Geometric Simulator v183.0</h2>
 
     <div class="ux-toolbar" id="ux-toolbar">
         <div>
@@ -4953,11 +4953,11 @@
         { key: 'energy',  th: 'พลังงานไฟฟ้า',       en: 'PV Energy' },
         { key: 'econ',    th: 'เศรษฐศาสตร์',       en: 'Economics' },
         { key: 'report',  th: 'รายงาน',            en: 'Report' }
-    ].concat(byId('canal-controls') ? [{ key: 'canal', th: 'คลอง', en: 'Canal-PV' }] : []);   // V177: canal mode, Full edition
+    ].concat(byId('canal-controls') ? [{ key: 'canal', th: 'เหนือน้ำ', en: 'PV over water' }] : []);   // V177: canal mode, Full edition
 
     // ---- header: name, version, project + language/theme controls, docs button
     const header = make('header', 'app-header',
-        '<div class="app-brand"><div class="app-title">Agri-PV Geometric Simulator<span class="app-ver">v182.0 · Community edition</span></div>' +
+        '<div class="app-brand"><div class="app-title">Agri-PV Geometric Simulator<span class="app-ver">v183.0 · Community edition</span></div>' +
         '<div class="app-sub">ร่มเงาบนพื้น แสงสำหรับพืช และพลังงานไฟฟ้าของระบบ Agri-PV จากแบบจำลอง 3 มิติ</div></div>' +
         '<div class="app-actions"></div>');
     const actions = header.querySelector('.app-actions');
@@ -5066,13 +5066,13 @@
 
     // 7 Canal-PV (V177, Full edition): canal scene, canal layouts, light on the water, evaporation
     if (sidePane.canal) {
-        paneHead('canal', 'โหมดคลอง: ติดตั้งแผงบนคลอง (Canal-PV)', 'ตั้งค่าคลอง เลือกรูปแบบติดตั้ง แล้วคำนวณแสงบนผิวน้ำและการระเหย ผลแสดงใต้ภาพสามมิติ (Set the canal, choose a layout, then compute the light on the water and the evaporation; the results are below the 3-D view)');
+        paneHead('canal', 'PV เหนือน้ำ: คลองและบ่อเลี้ยงสัตว์น้ำ (PV over water)', 'เลือกคลองหรือบ่อ ตั้งขนาด เลือกรูปแบบติดตั้ง แล้วคำนวณแสงบนผิวน้ำและการระเหย ผลแสดงใต้ภาพสามมิติ (Choose a canal or a pond and set its size, choose a layout, then compute the light on the water and the evaporation; the results are below the 3-D view)');
         sidePane.canal.appendChild(byId('canal-controls'));
-        const box = make('div', 'energy-card'); box.appendChild(make('h5', null, 'ผลโหมดคลอง (Canal results)'));
+        const box = make('div', 'energy-card'); box.appendChild(make('h5', null, 'ผล PV เหนือน้ำ (Over-water results)'));
         ['canal-light-out', 'canal-map-out', 'canal-evap-out', 'canal-sens-out', 'canal-cmp-out'].forEach(id => { const e = byId(id); if (e) box.appendChild(e); });   // V182: + map, compare
         resPane.canal.appendChild(box);
         const ol = resPane.site.querySelector('.start-card ol');
-        if (ol) ol.insertAdjacentHTML('beforeend', '<li><span class="tabref" data-goto="canal">คลอง (Canal-PV)</span>: ติดตั้งแผงบนคลอง แสงบนผิวน้ำ และการระเหยที่ลดลง (PV over a canal, light on the water and evaporation saved)</li>');
+        if (ol) ol.insertAdjacentHTML('beforeend', '<li><span class="tabref" data-goto="canal">เหนือน้ำ (PV over water)</span>: ติดตั้งแผงบนคลองหรือบ่อเลี้ยงสัตว์น้ำ แสงบนผิวน้ำ การระเหยที่ลดลง และอุณหภูมิน้ำของบ่อ (PV over a canal or an aquaculture pond: light on the water, evaporation saved and pond temperature)</li>');
     }
 
     // ---- retired blocks (kept in the DOM for existing code)
@@ -5100,7 +5100,7 @@
 
     // ---- footer
     wrap.appendChild(make('footer', 'app-footer',
-        'Agri-PV Geometric Simulator v182.0 · © 2026 Tossaphon Sa-ard · MIT License'));
+        'Agri-PV Geometric Simulator v183.0 · © 2026 Tossaphon Sa-ard · MIT License'));
 
     // ---- tab switching (remembered per browser)
     const KEY = 'agriPVStep';
@@ -5851,7 +5851,7 @@
     brand.appendChild(no);
     const update = () => {
         const i = Math.max(0, tabs.findIndex(t => t.classList.contains('active')));
-        no.textContent = `SHEET ${String(i + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')} · REV 182`;
+        no.textContent = `SHEET ${String(i + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')} · REV 183`;
     };
     tabs.forEach(t => t.addEventListener('click', () => setTimeout(update, 0)));
     update();
@@ -7807,7 +7807,9 @@ window.startAgriPV = function() {
             const q = canalGeom(), outer = q.W / 2 + q.m * q.f + q.B, y = Math.max(0.01, q.f) + 0.002;
             [-1, 1].forEach(s => { const p = new THREE.Mesh(new THREE.PlaneGeometry(700, 340), M.grass); p.geometry.rotateX(-Math.PI / 2); p.rotation.y = q.rot * Math.PI / 180;
                 const a = s * (outer + 170); p.position.set(q.cx + a * q.n.x, y, q.cz + a * q.n.z); p.receiveShadow = true; artG.ground.add(p); });
-            const w = new THREE.Mesh(new THREE.PlaneGeometry(700, q.W + 2 * q.m * q.f), M.water); w.geometry.rotateX(-Math.PI / 2); w.rotation.y = q.rot * Math.PI / 180; w.position.set(q.cx, 0.02, q.cz); w.receiveShadow = true; artG.ground.add(w);
+            if (q.pond) [-1, 1].forEach(e => { const p = new THREE.Mesh(new THREE.PlaneGeometry(340, 2 * outer), M.grass), a = e * (q.LP / 2 + outer - q.W / 2 + 170);   // V183: ground beyond the ends of the pond
+                p.geometry.rotateX(-Math.PI / 2); p.rotation.y = q.rot * Math.PI / 180; p.position.set(q.cx + a * q.u.x, y, q.cz + a * q.u.z); p.receiveShadow = true; artG.ground.add(p); });
+            const w = new THREE.Mesh(new THREE.PlaneGeometry(q.pond ? q.LP + 2 * q.m * q.f : 700, q.W + 2 * q.m * q.f), M.water); w.geometry.rotateX(-Math.PI / 2); w.rotation.y = q.rot * Math.PI / 180; w.position.set(q.cx, 0.02, q.cz); w.receiveShadow = true; artG.ground.add(w);
         }
         const boxes = obstacleBoxes();
         boxes.forEach(b => {
@@ -13652,7 +13654,7 @@ window.startAgriPV = function() {
         const projectName = (document.getElementById('project-name')?.value || '').trim();
         return {
             app: 'Agri-PV Geometric Simulator',
-            version: 'v182.0',
+            version: 'v183.0',
             projectName,
             savedAt: new Date().toISOString(),
             theme: (typeof agriPVThemeMode !== 'undefined') ? agriPVThemeMode : 'dark',
@@ -15324,7 +15326,7 @@ window.startAgriPV = function() {
             + '[data-section="panel"] input, [data-section="panel"] select, [data-section="time"] input, [data-section="time"] select, [data-section="adv"] input, [data-section="adv"] select')];
         ['heatmap-grid', 'heatmap-step', 'spatial-method', 'calc-strategy', 'month', 'obstacles-json',   // V177: + the canal inputs
          'canal-enable', 'canal-bearing', 'canal-width', 'canal-freeboard', 'canal-slope', 'canal-bank', 'canal-offset', 'canal-alb-water', 'canal-alb-bank',
-         'canal-deck', 'canal-deck-extra', 'canal-deck-beams', 'canal-deck-post', 'canal-length'].forEach(id => { const e = document.getElementById(id); if (e) els.push(e); });
+         'canal-deck', 'canal-deck-extra', 'canal-deck-beams', 'canal-deck-post', 'canal-length', 'canal-type', 'pond-length', 'pond-share', 'pond-margin'].forEach(id => { const e = document.getElementById(id); if (e) els.push(e); });
         return els.filter(e => e.id && e.id !== 'time').map(e => e.id + '=' + e.value).join('|');
     }
     function heatmapCancel(silent) {
@@ -16067,7 +16069,7 @@ window.startAgriPV = function() {
             if (!proceed) return;
         }
 
-        let csvContent = "\uFEFFAgri-PV Geometric Simulator v182.0\nรายงานผลการวิเคราะห์อัตราร่มเงา (Shading Analysis Report)\nActual finite layout + solar time correction + Brown Zone ground-footprint method + hybrid spatial method\n";
+        let csvContent = "\uFEFFAgri-PV Geometric Simulator v183.0\nรายงานผลการวิเคราะห์อัตราร่มเงา (Shading Analysis Report)\nActual finite layout + solar time correction + Brown Zone ground-footprint method + hybrid spatial method\n";
         csvContent += `วันที่ส่งออก: ${new Date().toLocaleString(agriPVLanguageMode === 'en' ? 'en-GB' : 'th-TH')}\n\n`;
         
         const structTypeEl = document.getElementById('struct-type');

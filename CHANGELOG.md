@@ -1,5 +1,14 @@
 # Changelog
 
+## 183.0 — 2026-12-24
+
+### Added (Full edition)
+- **PV over water: aquaculture ponds beside canals.** The Canal-PV tab is now "PV over water" and starts with a choice of water body. A pond is a rectangle with banks on four sides; its results are for the whole water surface, with and without modules above it. Results for canals are unchanged.
+- **Pond evaporation and water temperature.** A daily heat balance of a well-mixed water column that stores heat, beside the Penman equation and ET0 × Kc, reported as the range of the three methods, with the monthly water temperature with and without modules.
+- **Light in the water.** Mean photosynthetically active radiation of the water column from the Secchi depth.
+- **Pond layouts** on posts (whole or half pond), floating, and vertical on the banks, with a comparison on the same pond and CSV.
+- Not modelled: floats, dissolved oxygen, plankton, yield, aerators and water exchange. Pond temperature and evaporation have not been compared with measurements.
+
 ## 182.0 — 2026-12-24
 
 ### Added (Full edition)
