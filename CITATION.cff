@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Agri-PV Geometric Simulator"
-version: "176.0"
-date-released: "2026-11-11"
+version: "182.0"
+date-released: "2026-12-24"
 license: MIT
 doi: 10.5281/zenodo.23450984
 type: software

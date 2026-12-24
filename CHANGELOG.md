@@ -1,5 +1,33 @@
 # Changelog
 
+## 182.0 — 2026-12-24
+
+### Added (Full edition)
+- **Canal-PV tab: shade map of the water.** The shade ratio (1 − τ) of every stratum of the water surface, 16 across and up to 50 along the canal, for the year (GHI-weighted) or one month, with the profile across the canal with and without modules. Scale bar, north arrow, PNG and per-point CSV.
+- **Evaporation as a range of two methods.** FAO-56 reference evapotranspiration times the crop coefficient of open water (Kc 1.05 by default) beside the open-water Penman equation, both with the same light, wind and long-wave changes under the modules.
+- **Compare layouts.** The six canal layouts (CT-S, CT-L, CT-X, FLAT, GBL, BANKV) on the same canal: modules, kWp, shade ratio, evaporation reduction and water saved per km and per kWp, with CSV. The user's layout is restored afterwards.
+
+## 181.0 — 2026-12-24
+
+### Changed
+- Arrays of more than 600 modules: the light on the ground behind the modules (Levels B+, C and D) is averaged over 3 × 3 points in every ground cell, each with its own share of the 30-minute time steps. The rear irradiance no longer jumps when the row pitch moves by a few centimetres. Arrays of 600 modules or fewer give the same results as before.
+
+## 180.0 — 2026-12-24
+
+### Fixed
+- **Row pitch.** The row spacing left out the gaps between the modules of a table, so rows of two modules stood 0.02 m × cos(tilt) further apart than the pitch entered. The pitch now equals the value entered, and the row spacing follows a change of the module gap. Project files saved before 180.0 keep their pitch and a note says the spacing was recomputed.
+
+## 179.0 — 2026-12-24
+
+### Added
+- **Realistic 3-D view** beside the technical view: module cells, supports, crop beds, people for scale, grass, sky and soft shadows, labels, dimensions and a compass, with overview, section, eye-level and plan views, a day animation and 2400 px PNG export. Results are unchanged.
+- Heat-map colour preset "Sun to shade".
+
+## 177.0–178.0 — 2026-11-28 to 2026-12-01
+
+### Added (Full edition)
+- **Canal-PV tab.** Canal scene (width, banks, freeboard, slope, bearing), light and shade on the water, canal layout presets, a deck across the canal with south-facing rows, open-water evaporation and water saved. With the canal mode off all results are unchanged.
+
 ## 176.0 — 2026-11-11
 
 ### Fixed

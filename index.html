@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Project: Agri-PV Geometric Simulator v176.0 (c) 2026 Tossaphon Sa-ard, MIT License -->
+<!-- Project: Agri-PV Geometric Simulator v182.0 (c) 2026 Tossaphon Sa-ard, MIT License -->
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,7 @@
       "url": "https://tossaphonpvagri.github.io/Agri-PV_SIM/",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web browser",
-      "softwareVersion": "176.0",
+      "softwareVersion": "182.0",
       "inLanguage": ["th", "en"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -2441,6 +2441,30 @@
         body.sheet input[type=checkbox], body.sheet input[type=radio] { accent-color: var(--accent); }
         body.sheet ::placeholder { color: var(--ink-3) !important; }
 
+        /* V179: realistic 3-D view */
+        .art-bar { position: absolute; top: 12px; left: 184px; right: 12px; z-index: 19; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none; }
+        .art-bar > *, .art-tools > * { pointer-events: auto; }
+        .view-toolbar:not(.collapsed) ~ .art-bar { left: 262px; }
+        .art-seg { display: inline-flex; background: var(--paper-2, #fff); }
+        body.sheet .art-seg .view-btn { margin-left: -1px; padding: 6px 10px; font-size: 11px; white-space: nowrap; background: var(--paper-2) !important; }
+        body.sheet .art-seg .view-btn:first-child { margin-left: 0; }
+        body.sheet .art-seg .view-btn:hover { background: var(--paper-3) !important; }
+        body.sheet .art-seg .view-btn.on { background: var(--ink) !important; color: var(--paper) !important; }
+        .art-tools { display: none; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none; }
+        .viewport.art-on .art-tools { display: flex; }
+        .art-checks { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 5px 10px; background: var(--paper-2, #fff); border: 1px solid var(--line, #1E2320); font-size: 11px; color: var(--ink, #1E2320); }
+        .art-checks label { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; cursor: pointer; }
+        .art-checks input { margin: 0; }
+        .art-north { display: none; position: absolute; left: 14px; bottom: 14px; width: 56px; height: 56px; z-index: 12; pointer-events: none; }
+        .art-corner { position: absolute; right: 12px; bottom: 12px; z-index: 12; max-width: 62%; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; }
+        .viewport:not(.art-on) .art-legend { display: none !important; }
+        .art-legend { width: 224px; padding: 8px 12px; font-size: 11px; background: var(--paper-2, #fff); color: var(--ink, #1E2320); border: 1px solid var(--line, #1E2320); }
+        .art-legend b { display: block; font-size: 12px; } .art-legend i { display: block; height: 11px; margin: 5px 0 2px; } .art-legend em { display: flex; justify-content: space-between; font-style: normal; font-family: var(--f-mono, monospace); }
+        .art-note { display: none; padding: 4px 9px; font-size: 10.5px; pointer-events: none;
+            background: var(--paper-2, #fff); color: var(--ink-2, #3D423C); border: 1px solid var(--line-2, #BEB7A7); }
+        .viewport.art-on .art-north, .viewport.art-on .art-note, .viewport.art-big .art-note { display: block; }
+        .viewport.art-on .legend { display: none !important; }
+
         /* buttons: ink outline; one solid action per panel */
         body.sheet button, body.sheet .heatmap-btn, body.sheet .view-btn, body.sheet .md-link-btn, body.sheet .btn-export, body.sheet .energy-toggle,
         body.sheet .control-section-toggle, body.sheet .table-export-btn, body.sheet .heatmap-toggle, body.sheet .hmpv-btn {
@@ -2554,7 +2578,7 @@
 <body>
 
 <div class="dashboard-wrapper">
-    <h2 style="margin-top:0; color:var(--ink); font-size: 20px;">Agri-PV Geometric Simulator v176.0</h2>
+    <h2 style="margin-top:0; color:var(--ink); font-size: 20px;">Agri-PV Geometric Simulator v182.0</h2>
 
     <div class="ux-toolbar" id="ux-toolbar">
         <div>
@@ -2704,6 +2728,27 @@
                     <div class="view-help">หมุน ซูม และเลื่อนมุมมองได้ด้วยเมาส์ · ปุ่มด้านบนใช้เรียกมุมมองมาตรฐานอย่างรวดเร็ว (Orbit, zoom and pan with the mouse; the buttons apply preset views)</div>
                 </div>
             </div>
+            <div class="art-bar" id="art-bar" role="toolbar" aria-label="3-D picture style">
+                <div class="art-seg">
+                    <button type="button" class="view-btn" data-style-set="tech">ภาพเทคนิค (Technical)</button><button type="button" class="view-btn" data-style-set="real">ภาพเสมือนจริง (Realistic)</button>
+                </div>
+                <select id="scene-style" aria-label="Picture style" style="display:none;"><option value="tech" selected>ภาพเทคนิค (Technical)</option><option value="real">ภาพเสมือนจริง (Realistic)</option></select>
+                <div class="art-tools">
+                    <div class="art-seg">
+                        <button type="button" class="view-btn" data-art-view="all">ภาพรวม (Overview)</button><button type="button" class="view-btn" data-art-view="section">หน้าตัด (Section)</button><button type="button" class="view-btn" data-art-view="under">ระดับตา (Eye level)</button><button type="button" class="view-btn" data-art-view="top">มองจากบน (Plan)</button>
+                    </div>
+                    <div class="art-checks">
+                        <label><input type="checkbox" id="art-frame" checked>โครงสร้าง (Supports)</label>
+                        <label><input type="checkbox" id="art-crops" checked>แปลงพืช (Crop beds)</label>
+                        <label><input type="checkbox" id="art-people" checked>คน 1.70 ม. (People 1.70 m)</label>
+                    </div>
+                    <div class="art-seg">
+                        <button type="button" class="view-btn" id="art-play" title="เล่นเงาทั้งวัน (Play the shadows of the day)" aria-label="เล่นเงาทั้งวัน (Play the shadows of the day)">▶</button><button type="button" class="view-btn" id="art-png" title="บันทึกภาพ กว้าง 2400 พิกเซล (Save image, 2400 px wide)">PNG</button>
+                    </div>
+                </div>
+            </div>
+            <svg class="art-north" viewBox="-50 -50 100 100" aria-label="North"><circle r="46" fill="rgba(255,255,255,.92)" stroke="#9aa3ad"/><g id="art-north"><path d="M0-18 9 30 0 23-9 30Z" fill="#b00000"/><text y="-22" text-anchor="middle" font-size="22" font-weight="700" fill="#22303c">N</text></g></svg>
+            <div class="art-corner"><div class="art-legend" id="art-legend" style="display:none;"></div><div class="art-note" id="art-note"></div></div>
 <div class="heatmap-panel" id="heatmap-panel">
                 <button type="button" class="heatmap-toggle panel-toggle-btn" id="heatmap-toggle">Heatmap Controls ▼</button>
                 <div class="heatmap-content">
@@ -2809,6 +2854,7 @@
                             <label for="heatmap-color-preset">ชุดสีสำเร็จรูป Heatmap (Color Preset)</label>
                             <select id="heatmap-color-preset">
                                 <option value="grayscale" selected>เทา: ขาว→ดำ (Grayscale)</option>
+                                <option value="sunshade">แดดไปร่ม: เหลือง→เขียว→น้ำเงินเข้ม (Sun to shade)</option>
                                 <option value="thermal">ความร้อน: ขาว→ส้ม→แดง (Thermal)</option>
                                 <option value="viridis">เขียว-เหลือง (Viridis)</option>
                                 <option value="bluered">ฟ้า→ขาว→แดง (Blue–Red)</option>
@@ -3154,6 +3200,7 @@
                     <option value="true">Bifacial (รับแสงได้ทั้งด้านหน้าและด้านหลัง)</option>
                 </select>
             </div>
+
             <div class="control-group full">
                 <div class="control-header">
                     <span>มุมทิศของระบบติดตั้ง (System Azimuth)</span>
@@ -4586,7 +4633,7 @@
                         <span class="eq-line">B<sub>z,m</sub> = Σ<sub>p∈z</sub> w<sub>p</sub>·[Σ<sub>t</sub> G<sub>cs</sub>(t)·(1 − s<sub>p,t</sub>) / Σ<sub>t</sub> G<sub>cs</sub>(t)] / Σ<sub>p∈z</sub> w<sub>p</sub> &nbsp;(ลำแสงตรง)</span>
                         <span class="eq-line">I<sub>gnd,s</sub> = Σ<sub>z</sub> F<sub>s→z</sub>ρ<sub>z</sub>·(B<sub>h</sub>·B<sub>z,m</sub> + D<sub>h</sub>·S<sub>z</sub>) &nbsp;[B6]</span>
                     </div>
-                    <span class="math-note">p คือจุดบนพื้นที่ผิวแผงมองเห็น (จุดตกกระทบจาก [B3]) ถ่วงด้วย view factor w<sub>p</sub>, s<sub>p,t</sub> = 1 เมื่อรังสีจากจุด p ไปยังดวงอาทิตย์ ณ เวลา t ชนแผง (รายชั่วโมงของวันตัวแทนแต่ละเดือน), SVF<sub>p</sub> ความเปิดโล่งต่อท้องฟ้าของจุดนั้น — พื้นใต้แผงที่ถูกบังจึงสะท้อนแสงน้อยกว่าพื้นระหว่างแถวแม้ albedo เท่ากัน · เมื่อ B = S = 1 สมการ [B6] ลดรูปเป็น [B4]</span>
+                    <span class="math-note">p คือจุดบนพื้นที่ผิวแผงมองเห็น (จุดตกกระทบจาก [B3]) ถ่วงด้วย view factor w<sub>p</sub>, s<sub>p,t</sub> = 1 เมื่อรังสีจากจุด p ไปยังดวงอาทิตย์ ณ เวลา t ชนแผง (รายชั่วโมงของวันตัวแทนแต่ละเดือน), SVF<sub>p</sub> ความเปิดโล่งต่อท้องฟ้าของจุดนั้น — พื้นใต้แผงที่ถูกบังจึงสะท้อนแสงน้อยกว่าพื้นระหว่างแถวแม้ albedo เท่ากัน · เมื่อ B = S = 1 สมการ [B6] ลดรูปเป็น [B4] · ระบบที่เกิน 600 แผงใช้จุดตกกระทบทุกจุด แต่ละจุดใช้ช่วงเวลา 30 นาทีคนละชุดกัน</span>
                 </div>
                 <div class="math-box" style="border-left-color:var(--line-2);">
                     <strong style="color:var(--violet);">[B7] Level B+: ลำแสงตรงด้านหลังที่ถูกแถวข้างเคียงบัง</strong><br>
@@ -4618,7 +4665,7 @@
                         <span class="eq-line">I<sub>gnd,s</sub> = Σ<sub>c</sub> F<sub>s→c</sub>·ρ<sub>c</sub>·(B<sub>h</sub>·B<sub>c,m</sub> + D<sub>h</sub>·SVF<sub>c</sub>) + F<sub>s→beyond</sub>·ρ<sub>open</sub>·G<sub>h</sub></span>
                         <span class="eq-line">I<sub>sky,rear</sub> = D<sub>h</sub>·F<sub>rear→sky</sub></span>
                     </div>
-                    <span class="math-note">ρ<sub>c</sub> คือ albedo ของโซนที่เซลล์นั้นอยู่, B<sub>c,m</sub> และ SVF<sub>c</sub> คือแสงตรงและแสงกระจายที่เซลล์ได้รับ (ยิงรังสีจากกึ่งกลางเซลล์ เหมือน [B5]) คำนวณจริงสำหรับเซลล์ที่รวมกันได้ 98% ของ view factor ส่วนเซลล์ที่เหลือใช้ค่าเฉลี่ยของโซน · F<sub>s→beyond</sub>, F<sub>s→sky</sub> และสัดส่วนที่ถูกแผงอื่นบัง ได้จากการยิงรังสี 12 × 48 ทิศ — พื้นนอกรัศมี/นอกผังถือเป็นพื้นโล่งไม่ถูกบัง ใช้ albedo ของ Green</span>
+                    <span class="math-note">ρ<sub>c</sub> คือ albedo ของโซนที่เซลล์นั้นอยู่, B<sub>c,m</sub> และ SVF<sub>c</sub> คือแสงตรงและแสงกระจายที่เซลล์ได้รับ (ยิงรังสีจากกึ่งกลางเซลล์ เหมือน [B5]) คำนวณจริงสำหรับเซลล์ที่รวมกันได้ 98% ของ view factor ส่วนเซลล์ที่เหลือใช้ค่าเฉลี่ยของโซน · F<sub>s→beyond</sub>, F<sub>s→sky</sub> และสัดส่วนที่ถูกแผงอื่นบัง ได้จากการยิงรังสี 12 × 48 ทิศ — พื้นนอกรัศมี/นอกผังถือเป็นพื้นโล่งไม่ถูกบัง ใช้ albedo ของ Green · ระบบที่เกิน 600 แผง: ρ, B และ SVF ของแต่ละเซลล์เป็นค่าเฉลี่ยของ 3 × 3 จุดในเซลล์ จุดทั้ง 9 รวมกันครอบคลุมทุกช่วง 30 นาทีของวันตัวแทน</span>
                 </div>
                 <div class="math-box" style="border-left-color:var(--line-2);">
                     <strong style="color:var(--violet);">[B11] Level C: การตรวจสมดุล view factor และผลลัพธ์รายเซลล์</strong><br>
@@ -4666,7 +4713,7 @@
                         <li>แสงด้านหลังใช้โต๊ะตัวแทน 1 โต๊ะต่อด้านจั่ว (โต๊ะกลางแปลง; Level C ใช้ 3 จุดตามแนวลาด) — แถวขอบที่เห็นท้องฟ้ามากกว่าไม่ได้แยกคำนวณ</li>
                         <li>Level C: พื้นที่อยู่นอกรัศมี 30 m หรือนอกผังโครงการ ถือเป็นพื้นโล่งที่ไม่ถูกบัง ใช้ albedo ของ Green</li>
                         <li>Level D คิดเงาบังด้านหน้าและด้านหลังรายแผง (ระดับความเข้มแสง) และใช้ทิศ/มุมเอียงจริงของแต่ละแผง (รองรับ dual-layout) แต่ยังไม่รวม electrical mismatch / bypass diode ของสตริงเมื่อถูกบังบางส่วน — ระดับ A–C ยังไม่คิดเงาบังด้านหน้าระหว่างแถว</li>
-                        <li>Level D ใช้ช่วงเวลา 15 นาที (30 นาทีเมื่อเกิน 600 แผง) และขยายกริดพื้นอัตโนมัติให้ไม่เกิน 20,000 เซลล์</li>
+                        <li>Level D ใช้ช่วงเวลา 15 นาที (30 นาทีเมื่อเกิน 600 แผง) และขยายกริดพื้นอัตโนมัติให้ไม่เกิน 20,000 เซลล์ เมื่อเกิน 600 แผง แสงและ albedo ของแต่ละเซลล์คิดจาก 3 × 3 จุดในเซลล์แทนจุดกึ่งกลางจุดเดียว</li>
                         <li>5 แบบวันต่อเดือนแทนความแปรปรวนระหว่างวัน แต่ไม่แทนเมฆที่เปลี่ยนเร็วภายในวัน · อินเวอร์เตอร์หลายเครื่องแบ่งภาระเท่ากัน · การตรวจสตริงเป็นการตรวจออกแบบ ไม่คิดพลังงานที่เสียจากแรงดันนอกช่วง MPPT</li>
                         <li>Rear derate ค่าเริ่มต้น 85% แทนเงาโครงสร้าง (~5%) และ mismatch ด้านหลัง (~10%) ตามช่วงค่าที่ใช้ทั่วไป — ควรปรับตามโครงสร้างจริง</li>
                     </ul>
@@ -4906,11 +4953,11 @@
         { key: 'energy',  th: 'พลังงานไฟฟ้า',       en: 'PV Energy' },
         { key: 'econ',    th: 'เศรษฐศาสตร์',       en: 'Economics' },
         { key: 'report',  th: 'รายงาน',            en: 'Report' }
-    ];
+    ].concat(byId('canal-controls') ? [{ key: 'canal', th: 'คลอง', en: 'Canal-PV' }] : []);   // V177: canal mode, Full edition
 
     // ---- header: name, version, project + language/theme controls, docs button
     const header = make('header', 'app-header',
-        '<div class="app-brand"><div class="app-title">Agri-PV Geometric Simulator<span class="app-ver">v176.0 · Community edition</span></div>' +
+        '<div class="app-brand"><div class="app-title">Agri-PV Geometric Simulator<span class="app-ver">v182.0 · Community edition</span></div>' +
         '<div class="app-sub">ร่มเงาบนพื้น แสงสำหรับพืช และพลังงานไฟฟ้าของระบบ Agri-PV จากแบบจำลอง 3 มิติ</div></div>' +
         '<div class="app-actions"></div>');
     const actions = header.querySelector('.app-actions');
@@ -5017,6 +5064,17 @@
     if (rep) sidePane.report.appendChild(rep);
     resPane.report.appendChild(make('div', 'pane-empty', 'รายงานจะเปิดในหน้าต่างใหม่ ใช้ผลล่าสุดของทุกขั้นตอน'));
 
+    // 7 Canal-PV (V177, Full edition): canal scene, canal layouts, light on the water, evaporation
+    if (sidePane.canal) {
+        paneHead('canal', 'โหมดคลอง: ติดตั้งแผงบนคลอง (Canal-PV)', 'ตั้งค่าคลอง เลือกรูปแบบติดตั้ง แล้วคำนวณแสงบนผิวน้ำและการระเหย ผลแสดงใต้ภาพสามมิติ (Set the canal, choose a layout, then compute the light on the water and the evaporation; the results are below the 3-D view)');
+        sidePane.canal.appendChild(byId('canal-controls'));
+        const box = make('div', 'energy-card'); box.appendChild(make('h5', null, 'ผลโหมดคลอง (Canal results)'));
+        ['canal-light-out', 'canal-map-out', 'canal-evap-out', 'canal-sens-out', 'canal-cmp-out'].forEach(id => { const e = byId(id); if (e) box.appendChild(e); });   // V182: + map, compare
+        resPane.canal.appendChild(box);
+        const ol = resPane.site.querySelector('.start-card ol');
+        if (ol) ol.insertAdjacentHTML('beforeend', '<li><span class="tabref" data-goto="canal">คลอง (Canal-PV)</span>: ติดตั้งแผงบนคลอง แสงบนผิวน้ำ และการระเหยที่ลดลง (PV over a canal, light on the water and evaporation saved)</li>');
+    }
+
     // ---- retired blocks (kept in the DOM for existing code)
     hide(document.querySelector('.module-nav'));
     wrap.querySelectorAll(':scope > .module-section-head').forEach(hide);
@@ -5042,7 +5100,7 @@
 
     // ---- footer
     wrap.appendChild(make('footer', 'app-footer',
-        'Agri-PV Geometric Simulator v176.0 · © 2026 Tossaphon Sa-ard · MIT License'));
+        'Agri-PV Geometric Simulator v182.0 · © 2026 Tossaphon Sa-ard · MIT License'));
 
     // ---- tab switching (remembered per browser)
     const KEY = 'agriPVStep';
@@ -5348,7 +5406,7 @@
                         <span class="eq-line">B<sub>z,m</sub> = Σ<sub>p∈z</sub> w<sub>p</sub>·[Σ<sub>t</sub> G<sub>cs</sub>(t)·(1 − s<sub>p,t</sub>) / Σ<sub>t</sub> G<sub>cs</sub>(t)] / Σ<sub>p∈z</sub> w<sub>p</sub> &nbsp;(beam)</span>
                         <span class="eq-line">I<sub>gnd,s</sub> = Σ<sub>z</sub> F<sub>s→z</sub>ρ<sub>z</sub>·(B<sub>h</sub>·B<sub>z,m</sub> + D<sub>h</sub>·S<sub>z</sub>) &nbsp;[B6]</span>
                     </div>
-                    <span class="math-note">p are the ground points the module face sees (hit points from [B3]), weighted by the view factor w<sub>p</sub>; s<sub>p,t</sub> = 1 when the ray from p to the sun at time t hits a module (hourly, representative day of each month); SVF<sub>p</sub> is the sky openness of the point — shaded ground under the modules therefore reflects less than the ground between rows even with the same albedo · with B = S = 1, [B6] reduces to [B4]</span>
+                    <span class="math-note">p are the ground points the module face sees (hit points from [B3]), weighted by the view factor w<sub>p</sub>; s<sub>p,t</sub> = 1 when the ray from p to the sun at time t hits a module (hourly, representative day of each month); SVF<sub>p</sub> is the sky openness of the point — shaded ground under the modules therefore reflects less than the ground between rows even with the same albedo · with B = S = 1, [B6] reduces to [B4] · above 600 modules every hit point is used, each with its own share of the 30-minute time steps</span>
                 </div>
                 <div class="math-box" style="border-left-color:var(--line-2);">
                     <strong style="color:var(--violet);">[B7] Level B+: rear beam blocked by neighbouring rows</strong><br>
@@ -5380,7 +5438,7 @@
                         <span class="eq-line">I<sub>gnd,s</sub> = Σ<sub>c</sub> F<sub>s→c</sub>·ρ<sub>c</sub>·(B<sub>h</sub>·B<sub>c,m</sub> + D<sub>h</sub>·SVF<sub>c</sub>) + F<sub>s→beyond</sub>·ρ<sub>open</sub>·G<sub>h</sub></span>
                         <span class="eq-line">I<sub>sky,rear</sub> = D<sub>h</sub>·F<sub>rear→sky</sub></span>
                     </div>
-                    <span class="math-note">ρ<sub>c</sub> is the albedo of the zone the cell lies in; B<sub>c,m</sub> and SVF<sub>c</sub> are the beam and diffuse light the cell receives (rays from the cell centre, as in [B5]), computed explicitly for the cells that together hold 98% of the view factor, while the remaining cells use the zone means · F<sub>s→beyond</sub>, F<sub>s→sky</sub> and the fraction blocked by other modules come from 12 × 48 ray directions — ground outside the radius or the layout is treated as open, unshaded ground with the Green albedo</span>
+                    <span class="math-note">ρ<sub>c</sub> is the albedo of the zone the cell lies in; B<sub>c,m</sub> and SVF<sub>c</sub> are the beam and diffuse light the cell receives (rays from the cell centre, as in [B5]), computed explicitly for the cells that together hold 98% of the view factor, while the remaining cells use the zone means · F<sub>s→beyond</sub>, F<sub>s→sky</sub> and the fraction blocked by other modules come from 12 × 48 ray directions — ground outside the radius or the layout is treated as open, unshaded ground with the Green albedo · above 600 modules, ρ, B and SVF of a cell are the means of 3 × 3 points inside it; together the 9 points cover every 30-minute step of the representative day</span>
                 </div>
                 <div class="math-box" style="border-left-color:var(--line-2);">
                     <strong style="color:var(--violet);">[B11] Level C: view-factor closure and per-cell results</strong><br>
@@ -5427,7 +5485,7 @@
                         <li>Levels A–C use one representative table per gable side (the middle table of the field; Level C uses 3 points along the slope) — edge rows that see more sky are not computed separately.</li>
                         <li>Level C: ground beyond the 30 m radius or outside the layout is treated as open, unshaded ground with the Green albedo.</li>
                         <li>Level D includes front and rear shading per module (irradiance level) and the true azimuth/tilt of every module (dual layouts included), but not the electrical mismatch or bypass diodes of strings under partial shading — Levels A–C do not include front inter-row shading.</li>
-                        <li>Level D uses 15-minute steps (30 minutes above 600 modules) and coarsens the ground grid automatically to at most 20,000 cells.</li>
+                        <li>Level D uses 15-minute steps (30 minutes above 600 modules) and coarsens the ground grid automatically to at most 20,000 cells. Above 600 modules the light and albedo of a cell come from 3 × 3 points inside it instead of its centre alone.</li>
                         <li>The 5 day types per month represent day-to-day variability, not fast cloud changes within a day · several inverters share the load equally · the string check is a design check and does not compute energy lost outside the MPPT range.</li>
                         <li>The default rear derate of 85% represents structure shading (~5%) and rear mismatch (~10%), typical values — adjust it for the real structure.</li>
                     </ul>
@@ -5793,7 +5851,7 @@
     brand.appendChild(no);
     const update = () => {
         const i = Math.max(0, tabs.findIndex(t => t.classList.contains('active')));
-        no.textContent = `SHEET ${String(i + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')} · REV 176`;
+        no.textContent = `SHEET ${String(i + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')} · REV 182`;
     };
     tabs.forEach(t => t.addEventListener('click', () => setTimeout(update, 0)));
     update();
@@ -7039,6 +7097,7 @@ window.startAgriPV = function() {
             // มุม perspective สำหรับดูภาพรวม 3D
             pos = new THREE.Vector3(d * 0.55, d * 0.62, d * 0.9);
         }
+        artFov(40); if (artOn()) pos.x *= -1;   // V179
         camera.position.copy(pos);
         controls.target.copy(target);
         camera.lookAt(target);
@@ -7434,6 +7493,502 @@ window.startAgriPV = function() {
     baseGround.receiveShadow = true;
     baseGround.renderOrder = 5;
     projectGroup.add(baseGround);
+
+    // ART:BEGIN  V179: realistic 3-D view (display only).
+    // A second scene, drawn from the same rows and modules.  It reads the model and never writes to it: every ray cast, shadow
+    // polygon and energy calculation keeps using panelMeshes / obstacleMeshes of the technical scene.  Supports, crops and people are
+    // illustrations.  The realistic scene is mirrored in x, so east and west are on their true sides (the technical view is an E–W mirror).
+    const ART_MAX_MODULES = 8000, ART_MAX_PLANTS = 6000;
+    const artScene = new THREE.Scene(), artRoot = new THREE.Group(), artField = new THREE.Group();
+    artRoot.scale.x = -1; artScene.add(artRoot); artRoot.add(artField);
+    artScene.background = new THREE.Color(0xdcebf5); artScene.fog = new THREE.Fog(0xdcebf5, 120, 330);
+    const artHemi = new THREE.HemisphereLight(0xdfeaf7, 0x7d8a5c, 0.5); artRoot.add(artHemi);
+    const artSun = new THREE.DirectionalLight(0xfff1d6, 2.0); artSun.castShadow = true;
+    { const q = renderer.capabilities.maxTextureSize >= 8192 ? 4096 : 2048; artSun.shadow.mapSize.set(q, q); }
+    artSun.shadow.bias = -0.0004; artSun.shadow.normalBias = 0.03; artRoot.add(artSun, artSun.target);
+    const artG = {};                                             // layers inside the layout frame
+    ['ground', 'modules', 'frame', 'crops', 'people', 'dims', 'heights', 'labels', 'site', 'heat', 'values', 'sensors'].forEach(k => { artG[k] = new THREE.Group(); artField.add(artG[k]); });
+    const artPathGroup = new THREE.Group(); artRoot.add(artPathGroup);
+    let artCtx = null, artLabels = [], artShadowDirty = true, artHeatRef = null, artHeatKey = '', artPlaying = null, artEye = false, artHeatOn = false;
+    const artMirrorKeys = {};
+    function artL(th, en) { return agriPVLanguageMode === 'en' ? en : th; }
+    function artOn() { return document.getElementById('scene-style')?.value === 'real' && !!artCtx && artCtx.count <= ART_MAX_MODULES; }
+    function artChecked(id) { return document.getElementById(id)?.checked !== false; }
+    function artRand(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+    // ---- materials (textures are drawn in the page, so the file stays self-contained) ----
+    function artTex(w, h, draw, rep) {
+        const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+        const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); }
+        return t;
+    }
+    const artStd = (color, o) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.85 }, o));
+    const artFlat = (color, o) => new THREE.MeshBasicMaterial(Object.assign({ color, toneMapped: false }, o));
+    let artMatCache = null;
+    function artMats() {
+        if (artMatCache) return artMatCache;
+        const rnd = artRand(7);
+        const grass = artTex(512, 512, (g, w, h) => {
+            g.fillStyle = '#93a865'; g.fillRect(0, 0, w, h);
+            for (let i = 0; i < 9000; i++) { g.fillStyle = ['#869c58', '#a0b472', '#8ba25d', '#a9b980'][i & 3]; g.fillRect(rnd() * w, rnd() * h, 2, 3); }
+        }, 60);
+        const cells = (nx, ny, back) => artTex(256, Math.round(256 * ny / nx), (g, w, h) => {
+            g.fillStyle = back ? '#c3ccd4' : '#dfe5ea'; g.fillRect(0, 0, w, h);
+            const a = w / nx, b = h / ny;
+            for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+                g.fillStyle = back ? '#26344b' : '#16294a'; g.fillRect(i * a + 1.4, j * b + 1.4, a - 2.8, b - 2.8);
+                g.strokeStyle = 'rgba(150,175,205,.35)';
+                for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(i * a + k * a / 4, j * b + 2); g.lineTo(i * a + k * a / 4, j * b + b - 2); g.stroke(); }
+            }
+            g.strokeStyle = '#b9c2ca'; g.lineWidth = 5; g.strokeRect(0, 0, w, h);
+        });
+        const alu = artStd(0xaab3bb, { metalness: 0.5, roughness: 0.45 });
+        const faces = (nx, ny) => ({ front: artStd(0xffffff, { map: cells(nx, ny), roughness: 0.22, metalness: 0.15 }),
+                                     back: artStd(0xffffff, { map: cells(nx, ny, true), roughness: 0.35 }) });
+        const P = faces(6, 11), L = faces(12, 6), sheet = artStd(0x55647a, { roughness: 0.6 });
+        artMatCache = {
+            alu, sheet, P, L, grass: artStd(0xffffff, { map: grass, roughness: 1 }), soil: artStd(0x4f3622, { roughness: 1 }),
+            path: artStd(0xb9a97c, { roughness: 1 }), paper: artFlat(0xe6e2d8), conc: artStd(0xc9c5bb, { roughness: 1 }),
+            steel: artStd(0x8f989f, { metalness: 0.55, roughness: 0.45 }), plant: artStd(0xffffff, { roughness: 0.8 }), row: artStd(0x5c8f3a, { roughness: 1 }),
+            glass: artStd(0xcfe8ee, { transparent: true, opacity: 0.16, roughness: 0.08, side: THREE.DoubleSide, depthWrite: false }),
+            water: artStd(0x2f6f96, { roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.92 }), bank: artStd(0x9c8a64, { roughness: 1 }),
+            box: artStd(0xcfd3d2, { roughness: 0.9 }), red: artFlat(0xc00000),
+            skin: artStd(0xc98f68), pants: artStd(0x31405a), shirt: artStd(0x2f7d6b), shirt2: artStd(0xd9822b), shoe: artStd(0x222222), helmet: artStd(0xf4c20d, { roughness: 0.4 })
+        };
+        return artMatCache;
+    }
+    const artShared = new Set();                                 // materials that outlive a rebuild
+    function artEmpty(group) {
+        const keep = artShared; if (artMatCache && !keep.size) {
+            const add = m => { if (m && m.isMaterial) keep.add(m); else if (m && typeof m === 'object') Object.values(m).forEach(add); }; add(artMatCache);
+        }
+        group.traverse(o => {
+            if (o === group) return;
+            if (o.geometry && !o.userData.keepGeo) o.geometry.dispose();
+            (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m && !keep.has(m)) { if (m.map) m.map.dispose(); m.dispose(); } });
+            if (o.isInstancedMesh && o.dispose) o.dispose();
+        });
+        while (group.children.length) group.remove(group.children[0]);
+    }
+    const artV = (x, y, z) => new THREE.Vector3(x, y, z);
+    function artRod(group, a, b, t, m, shadow) {
+        const o = new THREE.Mesh(new THREE.CylinderGeometry(t, t, a.distanceTo(b), 10), m);
+        o.position.copy(a).lerp(b, 0.5); o.quaternion.setFromUnitVectors(artV(0, 1, 0), b.clone().sub(a).normalize());
+        o.castShadow = !!shadow; group.add(o); return o;
+    }
+    // many boxes with one material = one draw call: list of [from, to, width, height]
+    function artBeams(group, list, m) {
+        if (!list.length) return;
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), m, list.length), o = new THREE.Object3D();
+        list.forEach(([a, b, w, h], i) => { o.position.copy(a).lerp(b, 0.5); o.up.set(0, 1, 0); if (Math.abs(b.y - a.y) > 0.999 * a.distanceTo(b)) o.up.set(0, 0, 1); o.lookAt(b); o.scale.set(w, h || w, a.distanceTo(b)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+        im.castShadow = im.receiveShadow = true; im.frustumCulled = false; group.add(im);
+    }
+
+    // ---- labels: white cards of constant size on the screen, drawn in the scene so that saved images contain them ----
+    function artLabel(group, pos, title, sub, kind, prio) {
+        const S = 3, f = kind === 'dim' ? 13 : 14.5, F = "'IBM Plex Sans Thai','Prompt','Noto Sans Thai',sans-serif";
+        const c = document.createElement('canvas'); let g = c.getContext('2d');
+        g.font = `600 ${f}px ${F}`; let w = g.measureText(title).width;
+        g.font = `400 12px ${F}`; if (sub) w = Math.max(w, g.measureText(sub).width);
+        w = Math.ceil(w + (kind === 'dim' ? 12 : 22)); const h = kind === 'dim' ? 22 : sub ? 46 : 28;
+        c.width = w * S; c.height = h * S; g = c.getContext('2d'); g.scale(S, S);
+        g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = '#9db59a'; g.lineWidth = 1;
+        g.beginPath(); const r = kind === 'dim' ? 3 : 6, W = w - 1, H = h - 1;
+        g.moveTo(0.5 + r, 0.5); g.arcTo(W, 0.5, W, H, r); g.arcTo(W, H, 0.5, H, r); g.arcTo(0.5, H, 0.5, 0.5, r); g.arcTo(0.5, 0.5, W, 0.5, r); g.closePath(); g.fill();
+        if (kind !== 'dim') g.stroke();
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = kind === 'dim' ? '#b00000' : '#1e5631'; g.font = `600 ${f}px ${F}`;
+        g.fillText(title, w / 2, sub ? 15 : h / 2 + 0.5);
+        if (sub) { g.fillStyle = '#44525e'; g.font = `400 12px ${F}`; g.fillText(sub, w / 2, 33); }
+        const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, sizeAttenuation: false, depthTest: false, depthWrite: false, transparent: true, toneMapped: false, fog: false }));
+        s.position.copy(pos); s.renderOrder = 1000 + (prio || 0); s.userData = { w, h, prio: prio || 0, title }; group.add(s); artLabels.push(s); return s;
+    }
+    function artLayoutLabels() {
+        const H = Math.max(100, renderer.domElement.clientHeight || viewportDiv.clientHeight), W = Math.max(100, renderer.domElement.clientWidth || viewportDiv.clientWidth);
+        const k = 2 * Math.tan(camera.fov * Math.PI / 360) / H, used = [], v = artV(0, 0, 0);
+        artLabels.slice().sort((a, b) => b.userData.prio - a.userData.prio).forEach(s => {
+            const d = s.userData; s.scale.set(d.w * k, d.h * k, 1);
+            if (!s.parent || !s.parent.visible) { s.visible = false; return; }
+            s.getWorldPosition(v).project(camera);
+            const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, r = [x - d.w / 2 - 2, y - d.h / 2 - 2, x + d.w / 2 + 2, y + d.h / 2 + 2];
+            s.visible = v.z < 1 && !used.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);   // the less important label gives way
+            if (s.visible) used.push(r);
+        });
+    }
+    function artDim(a, b, text, at, prio) {
+        const m = artMats().red, d = b.clone().sub(a).normalize(), w = 0.016, G = Math.abs(d.y) > 0.9 ? artG.heights : artG.dims;   // heights are hidden in a plan view
+        artRod(G, a, b, w, m);
+        [[a, 1], [b, -1]].forEach(([p, s]) => {
+            const c = new THREE.Mesh(new THREE.ConeGeometry(w * 4, w * 13, 12), m);
+            c.position.copy(p).addScaledVector(d, s * w * 6.5); c.quaternion.setFromUnitVectors(artV(0, 1, 0), d.clone().multiplyScalar(-s)); G.add(c);
+        });
+        artLabel(G, at || a.clone().lerp(b, 0.5), text, '', 'dim', prio || 0);
+    }
+
+    // ---- person of 1.70 m for scale; f = forward, l = left of the person ----
+    function artPerson(x, z, dir, pose, opt) {
+        const M = artMats(), o = opt || {}, G = artG.people, c = Math.cos(dir), s = Math.sin(dir), P = (f, l, y) => artV(x + f * c - l * s, y, z + f * s + l * c);
+        const limb = (a, b, t, m) => { artRod(G, a, b, t, m, true); [a, b].forEach(p => { const q = new THREE.Mesh(new THREE.SphereGeometry(t, 12, 10), m); q.position.copy(p); q.castShadow = true; G.add(q); }); };
+        const K = { stand: { hip: [0, .88], kn: [.02, .47], nk: [.02, 1.40], hd: [.03, 1.57], h: [.12, .86] },
+                    bend: { hip: [-.10, .86], kn: [0, .46], nk: [.34, 1.22], hd: [.46, 1.36], h: [.62, .72] } }[pose], sh = o.shirt || M.shirt;
+        [-1, 1].forEach(i => {
+            const l = i * .10;
+            limb(P(K.hip[0], l, K.hip[1]), P(K.kn[0], l * 1.3, K.kn[1]), .075, M.pants); limb(P(K.kn[0], l * 1.3, K.kn[1]), P(0, l * 1.3, .06), .06, M.pants);
+            limb(P(0, l * 1.3, .05), P(.13, l * 1.3, .05), .05, M.shoe);
+            const e = [(K.nk[0] + K.h[0]) / 2 - .04, (K.nk[1] + K.h[1]) / 2 - .04];
+            limb(P(K.nk[0], i * .19, K.nk[1] - .03), P(e[0], i * .24, e[1]), .045, sh); limb(P(e[0], i * .24, e[1]), P(K.h[0], i * .14, K.h[1]), .038, M.skin);
+        });
+        limb(P(K.hip[0], 0, K.hip[1] + .04), P(K.nk[0], 0, K.nk[1] - .08), .145, sh); limb(P(K.nk[0], 0, K.nk[1]), P(K.hd[0], 0, K.hd[1] - .08), .05, M.skin);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(.105, 18, 14), M.skin); head.position.copy(P(K.hd[0], 0, K.hd[1])); head.castShadow = true; G.add(head);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(.13, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.helmet); cap.position.copy(P(K.hd[0], 0, K.hd[1] + .02)); cap.castShadow = true; G.add(cap);
+        const brim = new THREE.Mesh(new THREE.CylinderGeometry(.165, .165, .015, 20), M.helmet); brim.position.copy(P(K.hd[0] + .02, 0, K.hd[1] + .025)); G.add(brim);
+    }
+
+    // height of the lowest module surface above the ground at z (Infinity in the open), for the crop beds
+    function artClearance(z) {
+        const C = artCtx; let h = Infinity;
+        C.rows.forEach(r => {
+            const t = Math.abs(r.tiltR), dz = z - r.zCenter;
+            if (C.isGable) { if (Math.abs(dz) <= r.projD / 2 + 0.05) h = Math.min(h, C.baseHeight); return; }
+            if (t > Math.PI / 3) { if (Math.abs(dz) < Math.max(0.35, r.projD / 2)) h = Math.min(h, r.height); return; }
+            const half = r.projD / 2; if (Math.abs(dz) > half) return;
+            h = Math.min(h, r.height + (r.tiltR >= 0 ? half - dz : half + dz) / Math.max(0.01, 2 * half) * r.pD * Math.sin(t));
+        });
+        return h;
+    }
+
+    function artModules() {
+        const M = artMats(), byGeo = new Map();
+        projectGroup.updateMatrixWorld(true);
+        panelMeshes.forEach(m => { const g = m.geometry.parameters, k = `${g.width.toFixed(4)}|${g.height.toFixed(4)}|${g.depth.toFixed(4)}`; if (!byGeo.has(k)) byGeo.set(k, []); byGeo.get(k).push(m); });
+        const mx = new THREE.Matrix4();
+        byGeo.forEach(list => {
+            const g = list[0].geometry.parameters, F = g.depth >= g.width ? M.P : M.L, geo = new THREE.BoxGeometry(g.width, Math.max(0.03, g.height), g.depth);
+            const im = new THREE.InstancedMesh(geo, [M.alu, M.alu, F.front, artCtx.bifacial ? F.back : M.sheet, M.alu, M.alu], list.length);
+            list.forEach((m, i) => im.setMatrixAt(i, mx.multiplyMatrices(m.parent.matrix, m.matrix)));
+            im.castShadow = im.receiveShadow = true; im.frustumCulled = false; artG.modules.add(im);
+        });
+    }
+
+    function artPortals(steel) {                                   // canal mode without the deck: frames that stand on the bank tops; returns the height of their beams
+        const q = canalGeom(), u = { x: -q.n.z, z: q.n.x }, v = artV(0, 0, 0), inv = new THREE.Matrix4(); let a0 = 1e9, a1 = -1e9, c0 = 1e9, c1 = -1e9, y0 = 1e9;
+        projectGroup.updateMatrixWorld(true); inv.copy(projectGroup.matrixWorld).invert();                    // the canal is given in the axes of the array
+        panelMeshes.forEach(m => { const g = m.geometry.parameters || {}; [-0.5, 0.5].forEach(i => [-0.5, 0.5].forEach(j => {
+            v.set(i * (g.width || 1), 0, j * (g.depth || 1)).applyMatrix4(m.matrixWorld).applyMatrix4(inv); const x = v.x - q.cx, z = v.z - q.cz, a = x * u.x + z * u.z, c = x * q.n.x + z * q.n.z;
+            a0 = Math.min(a0, a); a1 = Math.max(a1, a); c0 = Math.min(c0, c); c1 = Math.max(c1, c); y0 = Math.min(y0, v.y); })); });
+        const y = Math.max(q.f + 0.3, y0 - 0.2), o = q.W / 2 + q.m * q.f + Math.min(0.5, q.B / 2), n = Math.max(1, Math.ceil((a1 - a0 - 0.6) / 6));
+        const at = (a, c, h) => artV(q.cx + a * u.x + c * q.n.x, h, q.cz + a * u.z + c * q.n.z);
+        for (let k = 0; k <= n; k++) { const a = a0 + 0.3 + (a1 - a0 - 0.6) * k / n; [-o, o].forEach(c => steel.push([at(a, c, q.f), at(a, c, y), 0.16])); steel.push([at(a, Math.min(-o, c0), y), at(a, Math.max(o, c1), y), 0.14]); }
+        [-o, o].forEach(c => steel.push([at(a0 + 0.3, c, y), at(a1 - 0.3, c, y), 0.12]));
+        return y;
+    }
+    function artFrames() {
+        const C = artCtx, M = artMats(), steel = [], conc = []; C.posts = [];
+        const deck = C.canal && typeof canalDeckOn === 'function' && canalDeckOn(), base = C.canal && !deck && Math.abs(C.rows[0].tiltR || 0) < Math.PI / 3 ? artPortals(steel) : 0;
+        const post = (x, z, top, w) => {
+            if (base) { if (top - base > 0.03) steel.push([artV(x, base, z), artV(x, top, z), w]); return; }      // on the portal frames over the canal
+            steel.push([artV(x, 0, z), artV(x, top, z), w]); conc.push([artV(x, 0, z), artV(x, 0.12, z), 0.34]); C.posts.push([x, z]);
+        };
+        if (deck) { /* the deck over the canal is part of the calculation and is drawn with the site */ }
+        else if (C.isGable) {
+            const r0 = C.rows[0], proj = r0.roofSideDepth * Math.cos(C.tiltR), lowY = Math.max(0.05, C.baseHeight - 0.08), highY = lowY + r0.roofSideDepth * Math.sin(C.tiltR);
+            const x0 = -C.totalW / 2, x1 = C.totalW / 2, n = Math.max(1, Math.ceil((x1 - x0) / 4)), eaves = new Set();
+            C.rows.forEach(r => {
+                const zc = r.zCenter;
+                [-1, 1].forEach(s => eaves.add((zc + s * proj).toFixed(2)));
+                steel.push([artV(x0, highY, zc), artV(x1, highY, zc), 0.07]);
+                [-1, 1].forEach(s => [0.33, 0.67].forEach(f => steel.push([artV(x0, highY - f * (highY - lowY), zc + s * f * proj), artV(x1, highY - f * (highY - lowY), zc + s * f * proj), 0.05])));
+                for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; [-1, 1].forEach(s => steel.push([artV(x, highY, zc), artV(x, lowY, zc + s * proj), 0.06])); steel.push([artV(x, lowY, zc - proj), artV(x, lowY, zc + proj), 0.05]); }
+                const quad = (p) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([].concat(...[p[0], p[1], p[2], p[0], p[2], p[3]].map(v => [v.x, v.y, v.z]))), 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, M.glass); m.renderOrder = 30; artG.frame.add(m); };
+                [-1, 1].forEach(s => quad([artV(x0, highY, zc), artV(x1, highY, zc), artV(x1, lowY, zc + s * proj), artV(x0, lowY, zc + s * proj)]));
+                if (!base) [x0, x1].forEach(x => { quad([artV(x, 0, zc - proj), artV(x, 0, zc + proj), artV(x, lowY, zc + proj), artV(x, lowY, zc - proj)]); quad([artV(x, lowY, zc - proj), artV(x, lowY, zc + proj), artV(x, highY, zc), artV(x, highY, zc)]); });
+            });
+            const zs = [...eaves].map(Number).sort((a, b) => a - b), all = zs.filter((z, i) => !i || z - zs[i - 1] > 0.15);
+            all.forEach((z, k) => {
+                steel.push([artV(x0, lowY, z), artV(x1, lowY, z), 0.09]);
+                for (let i = 0; i <= n; i++) post(x0 + (x1 - x0) * i / n, z, lowY, 0.1);
+                if (!base && (k === 0 || k === all.length - 1)) { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, lowY), M.glass); m.position.set(0, lowY / 2, z); m.renderOrder = 30; artG.frame.add(m); }
+            });
+        } else {
+            tableGroups.forEach((g, i) => {
+                const r = C.rows[Math.floor(i / C.numCols)] || C.rows[0]; g.updateMatrix();
+                const at = (x, y, z) => artV(x, y, z).applyMatrix4(g.matrix), w = r.pW, d = r.pD, t = Math.abs(r.tiltR), half = C.modT / 2;
+                if (t > Math.PI / 3) {                               // vertical rows: posts between the modules
+                    const n = Math.max(1, Math.round(w / Math.max(r.mWidth, 1.5)));
+                    for (let k = 0; k <= n; k++) { const x = -w / 2 + w * k / n, a = at(x, 0, -d / 2), b = at(x, 0, d / 2); post(a.x, (a.z + b.z) / 2, Math.max(a.y, b.y) + 0.05, 0.08); }
+                    for (let k = 0; k <= r.modY; k++) steel.push([at(-w / 2, 0, -d / 2 + d * k / r.modY), at(w / 2, 0, -d / 2 + d * k / r.modY), 0.045]);
+                    return;
+                }
+                const n = Math.max(1, Math.ceil((w - 0.5) / 4.8)), two = r.height >= 1.5 || d * Math.cos(t) > 2.2, W = r.height >= 1.5 ? 0.12 : 0.1;
+                for (let k = 0; k <= n; k++) {
+                    const x = -w / 2 + 0.25 + (w - 0.5) * k / n;
+                    steel.push([at(x, -half - 0.11, -0.47 * d), at(x, -half - 0.11, 0.47 * d), 0.08]);
+                    (two ? [-0.34, 0.34] : [0]).forEach(f => { const p = at(x, -half - 0.13, f * d); post(p.x, p.z, p.y, W); });
+                }
+                const m = Math.max(2, 2 * r.modY); for (let k = 0; k < m; k++) { const z = d * ((k + 0.5) / m - 0.5); steel.push([at(-w / 2, -half - 0.035, z), at(w / 2, -half - 0.035, z), 0.05]); }
+            });
+        }
+        artBeams(artG.frame, steel, M.steel); artBeams(artG.frame, conc, M.conc);
+    }
+
+    function artBeds() {
+        const C = artCtx, z0 = C.offsetZ - C.totalD / 2, z1 = C.offsetZ + C.totalD / 2, open = []; let a = null;
+        for (let z = z0; z <= z1 + 1e-6; z += 0.1) {
+            const ok = !C.canal && artClearance(z) >= 1.2;
+            if (ok && a === null) a = z;
+            if (a !== null && (!ok || z + 0.1 > z1)) { if (z - a >= 1.2) open.push([a, z]); a = null; }
+        }
+        const beds = [];
+        open.forEach(([p, q]) => { const L = q - p, n = Math.max(1, Math.floor((L + 0.2) / 1.5)), m = (L - n * 1.5) / 2; for (let k = 0; k < n; k++) beds.push(p + m + 0.75 + k * 1.5); });
+        C.beds = beds; C.open = open;
+    }
+    function artCrops() {
+        const C = artCtx, M = artMats(), x0 = -C.totalW / 2, x1 = C.totalW / 2, soil = [], top = [];
+        if (!C.beds.length) return;
+        const per = Math.floor((x1 - x0 - 0.3) / 0.32) + 1, total = per * 3 * C.beds.length, rich = total <= ART_MAX_PLANTS;
+        C.beds.forEach(z => { soil.push([artV(x0, 0.08, z), artV(x1, 0.08, z), 1.0, 0.14]); if (!rich) [-0.3, 0, 0.3].forEach(d => top.push([artV(x0 + 0.1, 0.2, z + d), artV(x1 - 0.1, 0.2, z + d), 0.2, 0.12])); });
+        artBeams(artG.crops, soil, M.soil);
+        if (!rich) { artBeams(artG.crops, top, M.row); return; }         // large fields: planted lines instead of single plants
+        const geo = new THREE.IcosahedronGeometry(0.13, total > 1800 ? 1 : 2), p = geo.attributes.position, v = artV(0, 0, 0);
+        for (let i = 0; i < p.count; i++) {                          // a lettuce head: flat, with a wavy rim
+            v.fromBufferAttribute(p, i); const an = Math.atan2(v.z, v.x), rim = 1 - Math.min(1, Math.abs(v.y) / 0.13);
+            const k = 1 + rim * 0.2 * Math.sin(7 * an) ; p.setXYZ(i, v.x * k, v.y * 0.72 + rim * 0.018 * Math.cos(7 * an), v.z * k);
+        }
+        const nm = geo.attributes.normal; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.y *= 1.6; v.normalize(); nm.setXYZ(i, v.x, v.y, v.z); }   // smooth
+        const im = new THREE.InstancedMesh(geo, M.plant, total), o = new THREE.Object3D(), col = new THREE.Color(), rnd = artRand(11); let n = 0;
+        C.beds.forEach(z => { for (let i = 0; i < per; i++) for (let j = -1; j <= 1; j++) {
+            const x = x0 + 0.15 + i * 0.32, zz = z + j * 0.3, s = 0.8 + rnd() * 0.4, tone = rnd(), light = rnd();
+            if (C.posts.some(q => Math.abs(q[0] - x) < 0.25 && Math.abs(q[1] - zz) < 0.25)) continue;
+            o.position.set(x, 0.21, zz); o.rotation.y = tone * 6; o.scale.setScalar(s); o.updateMatrix(); im.setMatrixAt(n, o.matrix); im.setColorAt(n++, col.setHSL(0.26 + tone * 0.05, 0.5, 0.33 + light * 0.08));
+        } });
+        im.count = n; im.castShadow = im.receiveShadow = true; im.frustumCulled = false; artG.crops.add(im);
+    }
+    function artPeople() {
+        const C = artCtx, M = artMats(), x = C.totalW / 2 - Math.min(3.2, C.totalW * 0.22);        // near the west end, where the overview looks from
+        const spots = []; for (let i = C.beds.length - 1; i >= 0; i--) if (artClearance(C.beds[i] + 0.75) >= 1.9) spots.push(C.beds[i] + 0.75);
+        if (!C.canal && spots.length) {
+            artPerson(x, spots[0] - 0.02, -Math.PI / 2, 'bend', { shirt: M.shirt2 });
+            const q = spots[Math.min(1, spots.length - 1)]; artPerson(x - 2.4, q, Math.PI, 'stand');
+        } else { const z = C.offsetZ + C.totalD / 2 + 0.7; if (!C.canal) artPerson(C.totalW / 2 + 0.9, z - 0.6, Math.PI * 0.85, 'stand'); }
+    }
+
+    function artDims() {
+        const C = artCtx, mode = document.getElementById('show-dimensions')?.value || 'false'; if (mode === 'false') return;
+        const R = C.rows.slice().sort((a, b) => b.zCenter - a.zCenter), S = R[0], N = R[1] || R[0], x = C.totalW / 2 + 0.55, m = artL('ม.', 'm'), f = v => v.toFixed(2);
+        const top = r => r.height + r.pD * Math.sin(Math.abs(r.tiltR)), low = r => r.zCenter + (r.tiltR >= 0 ? 1 : -1) * r.projD / 2, high = r => r.zCenter - (r.tiltR >= 0 ? 1 : -1) * r.projD / 2;
+        let H = Math.max(top(S), top(N));
+        if (C.isGable) {
+            const d = S.roofSideDepth, p = d * Math.cos(C.tiltR); H = C.baseHeight + d * Math.sin(C.tiltR);
+            artDim(artV(x, 0, S.zCenter + p), artV(x, C.baseHeight, S.zCenter + p), artL('ชายคา ', 'Eave ') + `${f(C.baseHeight)} ${m}`, null, 8);
+            artDim(artV(x, 0, N.zCenter), artV(x, H, N.zCenter), artL('สันหลังคา ', 'Ridge ') + `${f(H)} ${m}`, null, 7);
+        } else {
+            const upright = Math.abs(S.tiltR) > Math.PI / 3;
+            artDim(artV(x, 0, low(S)), artV(x, S.height, low(S)), artL('ขอบล่าง ', 'Low edge ') + `${f(S.height)} ${m}`, null, 8);
+            artDim(artV(x, 0, high(N)), artV(x, top(N), high(N)), artL('ขอบบน ', 'High edge ') + `${f(top(N))} ${m}`, artV(x, top(N) * 0.62, high(N)), 7);
+            const gap = high(S) - low(N);
+            if (N !== S && gap > 0.05 && !upright) { const y = Math.min(1.5, H * 0.55); artDim(artV(x, y, high(S)), artV(x, y, low(N)), artL('ช่องว่างแถว ', 'Row gap ') + `${f(gap)} ${m}`, null, 6); }
+        }
+        if (N !== S) artDim(artV(x, H + 0.8, S.zCenter), artV(x, H + 0.8, N.zCenter), artL('ระยะพิทช์ ', 'Pitch ') + `${f(S.zCenter - N.zCenter)} ${m}`, null, 9);
+        if (mode === 'detailed') {
+            const z1 = C.offsetZ + C.totalD / 2 + 1.5, xe = -C.totalW / 2 - 1.5;
+            artDim(artV(-C.totalW / 2, 0.08, z1), artV(C.totalW / 2, 0.08, z1), artL('กว้างรวม ', 'Total width ') + `${f(C.totalW)} ${m}`, null, 5);
+            artDim(artV(xe, 0.08, C.offsetZ - C.totalD / 2), artV(xe, 0.08, C.offsetZ + C.totalD / 2), artL('ยาวรวม ', 'Total length ') + `${f(C.totalD)} ${m}`, null, 5);
+            if (C.gap > 0.01 && C.numCols > 1) { const c = -(C.numCols - 1) / 2 * (C.maxPW + C.gap) + C.maxPW / 2; artDim(artV(c, 0.08, z1 - 0.8), artV(c + C.gap, 0.08, z1 - 0.8), artL('ช่องคอลัมน์ ', 'Column gap ') + `${f(C.gap)} ${m}`, null, 4); }
+        }
+    }
+
+    function artSite() {
+        const C = artCtx, M = artMats();
+        const g = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), M.grass); g.rotation.x = -Math.PI / 2; g.position.y = C.canal ? -0.06 : -0.02; g.receiveShadow = true; artG.ground.add(g);
+        if (!C.canal) {
+            const pad = new THREE.Mesh(new THREE.BoxGeometry(C.totalW + 2.4, 0.04, C.totalD + 2.4), M.path); pad.position.set(0, -0.012, C.offsetZ); pad.receiveShadow = true; pad.userData.pad = true; artG.ground.add(pad);
+        } else if (typeof canalGeom === 'function') {                // canal mode: water in the cut, grass at the bank top
+            const q = canalGeom(), outer = q.W / 2 + q.m * q.f + q.B, y = Math.max(0.01, q.f) + 0.002;
+            [-1, 1].forEach(s => { const p = new THREE.Mesh(new THREE.PlaneGeometry(700, 340), M.grass); p.geometry.rotateX(-Math.PI / 2); p.rotation.y = q.rot * Math.PI / 180;
+                const a = s * (outer + 170); p.position.set(q.cx + a * q.n.x, y, q.cz + a * q.n.z); p.receiveShadow = true; artG.ground.add(p); });
+            const w = new THREE.Mesh(new THREE.PlaneGeometry(700, q.W + 2 * q.m * q.f), M.water); w.geometry.rotateX(-Math.PI / 2); w.rotation.y = q.rot * Math.PI / 180; w.position.set(q.cx, 0.02, q.cz); w.receiveShadow = true; artG.ground.add(w);
+        }
+        const boxes = obstacleBoxes();
+        boxes.forEach(b => {
+            const m = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), b.deck ? M.steel : b.canal ? M.bank : M.box);
+            m.position.set(b.x, b.y0 + b.h / 2, b.z); m.rotation.y = b.rot * Math.PI / 180; m.castShadow = m.receiveShadow = true; artG.site.add(m);
+        });
+    }
+
+    function artSunAt(time) {
+        const lat = parseFloat(document.getElementById('lat').value), month = parseInt(document.getElementById('month').value) || 1, s = getSunPos(lat, month, time), C = artCtx; if (!C) return;
+        const R = 0.5 * Math.hypot(C.totalW, C.totalD) + 5 + C.height, sc = artSun.shadow.camera, up = Math.max(0, Math.sin(s.altR));
+        const c = artV(0, 0, C.offsetZ).applyAxisAngle(artV(0, 1, 0), projectGroup.rotation.y);
+        artSun.target.position.copy(c); const d = R * 1.6 + 40;
+        artSun.position.set(c.x + d * Math.cos(s.altR) * Math.sin(s.aziR), Math.max(0.01, d * Math.sin(s.altR)), c.z + d * Math.cos(s.altR) * Math.cos(s.aziR));
+        Object.assign(sc, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 2 * d + R }); sc.updateProjectionMatrix();
+        artSun.intensity = s.altR > 0.02 ? 2.0 * Math.min(1, 0.35 + up * 1.3) : 0;
+        const day = Math.max(0, Math.min(1, (s.altR * 57.3 + 6) / 14));      // dusk between -6 and 8 degrees of altitude
+        artHemi.intensity = 0.16 + 0.34 * day; artScene.background.set(0x4a5a6b).lerp(new THREE.Color(0xdcebf5), day); artScene.fog.color.copy(artScene.background);
+        artShadowDirty = true;
+    }
+
+    function artSetContext(c) {                                   // called at the end of update()
+        artCtx = Object.assign(c, { count: panelMeshes.length, canal: canalOn(), posts: [], beds: [], open: [] });
+        artCtx.height = Math.max(...c.rows.map(r => (r.height || 0) + (c.isGable ? r.roofSideDepth : r.pD) * Math.sin(Math.abs(r.tiltR || 0))), 0.5);
+        artRebuild();
+    }
+    function artRebuild() {
+        const real = document.getElementById('scene-style')?.value === 'real', C = artCtx;
+        const note = document.getElementById('art-note'), big = real && C && C.count > ART_MAX_MODULES;
+        if (note) note.textContent = big ? artL(`ภาพเสมือนจริงใช้ได้ไม่เกิน ${ART_MAX_MODULES.toLocaleString()} แผง ตอนนี้แสดงภาพเทคนิคแทน`, `The realistic view is limited to ${ART_MAX_MODULES.toLocaleString()} modules; the technical view is shown.`)
+                                   : artL('เสา คาน พืช และคนเป็นภาพประกอบ ไม่ใช้ในการคำนวณ', 'Supports, crops and people are illustrations, not part of the calculation');
+        document.querySelector('.viewport')?.classList.toggle('art-on', artOn()); document.querySelector('.viewport')?.classList.toggle('art-big', !!big);
+        if (!artOn()) { Object.values(artG).forEach(artEmpty); artEmpty(artPathGroup); Object.keys(artMirrorKeys).forEach(k => delete artMirrorKeys[k]); artLabels = []; artHeatRef = null; return; }
+        ['ground', 'modules', 'frame', 'crops', 'people', 'dims', 'heights', 'labels', 'site'].forEach(k => artEmpty(artG[k])); artLabels = [];
+        artField.rotation.y = projectGroup.rotation.y;
+        artSite(); artModules(); artFrames(); artBeds(); artCrops(); artPeople(); artDims();
+        const m = artL('ม.', 'm'), r = C.rows[0], deg = v => Math.round(Math.abs(v) * 1800 / Math.PI) / 10;
+        artLabel(artG.labels, artV(C.totalW / 2 + 0.6, C.height * 0.75, C.offsetZ - C.totalD * 0.28), artL(`${C.count.toLocaleString()} แผง · ${C.kWp.toFixed(1)} kWp`, `${C.count.toLocaleString()} modules · ${C.kWp.toFixed(1)} kWp`),
+            artL(`เอียง ${deg(r.tiltR)}° · ขอบล่างสูง ${(+r.height).toFixed(2)} ${m}`, `Tilt ${deg(r.tiltR)}° · low edge ${(+r.height).toFixed(2)} ${m}`), 'card', 10);
+        artSunAt(parseFloat(document.getElementById('time').value) || 12);
+        const S = Math.max(C.totalW, C.totalD); artScene.fog.near = Math.max(120, S * 2.6); artScene.fog.far = Math.max(330, S * 6);
+        artHeatRef = null; artApplyLayers();
+    }
+    function artGlass(op) {
+        const M = artMats(); [M.P.front, M.P.back, M.L.front, M.L.back, M.sheet, M.alu].forEach(m => { const tr = op < 0.999; if (m.transparent !== tr) m.needsUpdate = true; m.transparent = tr; m.opacity = op; m.depthWrite = !tr; });
+    }
+    function artLegend() {                                        // what the colours of the ground mean
+        const m = parseInt(document.getElementById('month')?.value) || 1; return { title: artL('อัตราร่มเงาบนพื้น (%)', 'Ground shading factor (%)'), sub: heatmapMonthLabel(m) + ` · ${document.getElementById(`m${m}-start`)?.value || '8'}:00–${document.getElementById(`m${m}-end`)?.value || '17'}:00`, c: [heatmapColors.min, heatmapColors.mid, heatmapColors.max] };
+    }
+    function artApplyLayers() {
+        if (!artCtx) return;
+        const heat = lastHeatmapCellResults.length > 0 && document.getElementById('heatmap-enable')?.value === 'true', panels = document.getElementById('show-panels')?.value !== 'false';
+        // over a heat map the modules turn to glass and the shadows of the moment go, as the map shows the mean of the month
+        const op = Math.max(0.05, Math.min(1, parseFloat(document.getElementById('panel-opacity')?.value || '1'))); artGlass(heat ? Math.min(op, 0.16) : op); artSun.castShadow = !heat; artHeatOn = heat;
+        const lg = document.getElementById('art-legend'); if (lg) { lg.style.display = heat ? 'block' : 'none'; if (heat) { const q = artLegend(); lg.innerHTML = `<b>${q.title}</b><span>${q.sub}</span><i style="background:linear-gradient(90deg,${q.c.join()})"></i><em><span>0</span><span>50</span><span>100</span></em>`; } }
+        artG.modules.visible = panels; artG.frame.visible = panels && artChecked('art-frame'); artG.crops.visible = artChecked('art-crops') && !heat; artG.people.visible = artChecked('art-people');
+        artG.ground.children.forEach(o => { if (o.userData.pad) { o.material = heat ? artMats().paper : artMats().path; o.receiveShadow = !heat; } });
+        artShadowDirty = true;
+    }
+
+    // layers that other code draws into the technical scene (heat map, cell values, zones, sensors, sun paths): copied when they change
+    function artMirror(src, dst, key, on) {
+        const kids = on && src.visible ? src.children : [], sig = kids.length + '|' + (kids.length ? kids[0].uuid + kids[kids.length - 1].uuid : '');
+        if (artMirrorKeys[key] === sig) { if (key === 'values') kids.forEach((o, i) => dst.children[i] && dst.children[i].scale.copy(o.scale)); return; }
+        artMirrorKeys[key] = sig; while (dst.children.length) { const o = dst.children[0]; dst.remove(o); o.traverse(q => { if (q.material) { if (q.material.map) q.material.map.dispose(); q.material.dispose(); } }); }
+        const fix = m => { const n = m.clone(); n.toneMapped = false; n.fog = false; if (n.color) n.color.convertSRGBToLinear(); if (n.map) { n.map = n.map.clone(); n.map.encoding = THREE.sRGBEncoding; n.map.needsUpdate = true; } return n; };
+        kids.slice(0, 4000).forEach(o => { const c = o.clone(true); c.traverse(q => { if (q.material) { q.material = Array.isArray(q.material) ? q.material.map(fix) : fix(q.material); q.userData = { keepGeo: true }; } }); dst.add(c); });
+    }
+    function artSync() {
+        const key = [heatmapColors.min, heatmapColors.mid, heatmapColors.max].join() + (document.getElementById('heatmap-enable')?.value || '');
+        if (artHeatRef !== lastHeatmapCellResults || artHeatKey !== key) {
+            artHeatRef = lastHeatmapCellResults; artHeatKey = key; artEmpty(artG.heat);
+            const cells = document.getElementById('heatmap-enable')?.value === 'true' ? lastHeatmapCellResults : [];
+            if (cells.length) {
+                const geo = new THREE.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2);
+                const im = new THREE.InstancedMesh(geo, artFlat(0xffffff, { fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), cells.length), o = new THREE.Object3D(), c = new THREE.Color();
+                cells.forEach((r, i) => { o.position.set(r.x, 0.03, r.z); o.scale.set((r.cellW || lastHeatmapCellW) * 0.985, 1, (r.cellD || lastHeatmapCellD) * 0.985); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.setHex(heatColorHex(Math.max(0, Math.min(1, r.sf)))).convertSRGBToLinear()); });
+                im.frustumCulled = false; artG.heat.add(im);
+            }
+            artApplyLayers();
+        }
+        artMirror(heatmapLabelGroup, artG.values, 'values', true);
+        artMirror(sensorGroup, artG.sensors, 'sensors', true);
+        artMirror(sunPathGroup, artPathGroup, 'paths', true);
+    }
+
+    // the one place where the 3-D view is drawn (screen, image export, report)
+    function renderView() {
+        if (artOn() && (pvCellOverlay || pvModColorState)) artSetStyle('tech');      // the per-cell and per-module maps are drawn on the technical modules
+        if (!artOn()) { renderer.render(scene, camera); return; }
+        const steep = camera.position.y - controls.target.y > 0.96 * camera.position.distanceTo(controls.target);
+        artG.dims.visible = !artEye; artG.heights.visible = !artEye && !steep;
+        artSync(); artLayoutLabels();
+        const R = renderer, old = [R.shadowMap.enabled, R.shadowMap.autoUpdate, R.outputEncoding, R.toneMapping, R.toneMappingExposure];
+        R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = artShadowDirty; artShadowDirty = false;
+        R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.8;
+        try { R.render(artScene, camera); }
+        finally { [R.shadowMap.enabled, R.shadowMap.autoUpdate, R.outputEncoding, R.toneMapping, R.toneMappingExposure] = old; }
+        const n = document.getElementById('art-north'); if (n) n.setAttribute('transform', `rotate(${artNorthDeg()})`);
+    }
+    function artNorthDeg() { const q = controls.target.clone().sub(camera.position); if (Math.hypot(q.x, q.z) < 1e-2) return 0; return -Math.atan2(q.x, -q.z) * 180 / Math.PI; }
+    function artFixRay(ray) { if (artOn()) { ray.ray.origin.x *= -1; ray.ray.direction.x *= -1; } }      // picking in the technical scene from the mirrored picture
+    function artImage(width) {                                    // PNG of the realistic view with the compass
+        const el = renderer.domElement, w = el.clientWidth, pr = renderer.getPixelRatio();
+        if (width) renderer.setPixelRatio(width / w);
+        renderView();
+        const c = document.createElement('canvas'); c.width = el.width; c.height = el.height; const g = c.getContext('2d'); g.drawImage(el, 0, 0);
+        const k = el.width / w; g.translate(44 * k, c.height - 44 * k); g.scale(0.56 * k, 0.56 * k);
+        g.fillStyle = 'rgba(255,255,255,.92)'; g.strokeStyle = '#9aa3ad'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, 46, 0, 7); g.fill(); g.stroke();
+        g.rotate(artNorthDeg() * Math.PI / 180); g.fillStyle = '#b00000'; g.beginPath(); g.moveTo(0, -18); g.lineTo(9, 30); g.lineTo(0, 23); g.lineTo(-9, 30); g.closePath(); g.fill();
+        g.fillStyle = '#22303c'; g.font = '700 22px sans-serif'; g.textAlign = 'center'; g.fillText('N', 0, -22);
+        if (artHeatOn) {
+            const q = artLegend(); g.setTransform(k, 0, 0, k, c.width - 252 * k, c.height - 92 * k); const F = "'IBM Plex Sans Thai','Prompt','Noto Sans Thai',sans-serif", L = g.createLinearGradient(12, 0, 228, 0);
+            g.fillStyle = 'rgba(255,255,255,.95)'; g.fillRect(0, 0, 240, 80); g.textAlign = 'left'; g.fillStyle = '#22303c'; g.font = `600 13px ${F}`; g.fillText(q.title, 12, 18); g.font = `400 11px ${F}`; g.fillText(q.sub, 12, 34);
+            q.c.forEach((h, i) => L.addColorStop(i / 2, h)); g.fillStyle = L; g.fillRect(12, 42, 216, 12); ['0', '50', '100'].forEach((t, i) => { g.textAlign = ['left', 'center', 'right'][i]; g.fillStyle = '#22303c'; g.fillText(t, 12 + 108 * i, 69); });
+        }
+        if (width) { renderer.setPixelRatio(pr); renderView(); }
+        return c.toDataURL('image/png');
+    }
+
+    // ---- views ----
+    function artFov(v) { artEye = v > 50; if (camera.fov !== v) { camera.fov = v; camera.updateProjectionMatrix(); } }
+    function artLook(pos, target, fov) {
+        const T = p => artRoot.localToWorld(p.applyAxisAngle(artV(0, 1, 0), projectGroup.rotation.y));
+        artRoot.updateMatrixWorld(true); artFov(fov); camera.position.copy(T(pos)); controls.target.copy(T(target)); camera.lookAt(controls.target); controls.update();
+    }
+    function artView(name) {
+        const C = artCtx; if (!C) return;
+        const R = C.rows.slice().sort((a, b) => b.zCenter - a.zCenter), S = R[0], N = R[1] || R[0], asp = camera.aspect, W2 = C.totalW / 2, H = C.height;
+        if (name === 'section' && C.canal && typeof canalGeom === 'function') {      // along the canal
+            const q = canalGeom(), L = 0.5 * Math.max(C.totalW, C.totalD), s = -q.n.z > 0 ? 1 : -1, ux = -q.n.z * s, uz = q.n.x * s, w = q.W + 2 * q.m * q.f + 2 * q.B + 2, hh = Math.max((H + 2.4) / 2, w / 2 / asp);
+            const P = (a, y) => artV(q.cx + a * ux, y, q.cz + a * uz);
+            artLook(P(L + 90, H / 2 + 7), P(L, H / 2 + 0.3), 2 * Math.atan(hh / 90) * 180 / Math.PI * 1.06);
+        } else if (name === 'section') {                            // looking east at the west end of the two southern rows, almost without perspective
+            const zc = (S.zCenter + N.zCenter) / 2, depth = Math.abs(S.zCenter - N.zCenter) + S.projD + 3.2, hh = Math.max((H + 2.4) / 2, depth / 2 / asp);
+            artLook(artV(W2 + 90, H / 2 + 7, zc), artV(W2, H / 2 + 0.35, zc), 2 * Math.atan(hh / 90) * 180 / Math.PI * 1.06);
+        } else if (name === 'under') {                              // eye level 1.6 m, along the lane between the rows
+            const z = N === S ? S.zCenter + S.projD / 2 + 0.9 : (S.zCenter + N.zCenter) / 2; artLook(artV(W2 + 3.0, 1.6, z + 0.25), artV(W2 - 9, 1.05, z - 0.5), 55);
+        } else if (name === 'top') {
+            const a = projectGroup.rotation.y, c = Math.abs(Math.cos(a)), n = Math.abs(Math.sin(a)), w = C.totalW * c + C.totalD * n + 6, h = C.totalW * n + C.totalD * c + 8;
+            const d = Math.max(h / 2, w / 2 / asp) / Math.tan(17 * Math.PI / 180), t = artV(0, 0, C.offsetZ).applyAxisAngle(artV(0, 1, 0), a);      // north is up at any azimuth
+            artFov(34); controls.target.set(-t.x, 0, t.z); camera.position.set(-t.x, d, t.z + 0.01); camera.lookAt(controls.target); controls.update();
+        } else {
+            const r = 0.5 * Math.hypot(C.totalW, C.totalD) + 1.5, d = r / Math.sin(17 * Math.PI / 180) / Math.min(1.25, Math.max(0.6, asp)) * 0.98, u = artV(0.46, 0.5, 0.74).normalize();
+            artLook(artV(u.x * d, u.y * d, C.offsetZ + u.z * d), artV(0, H * 0.35, C.offsetZ), 34);
+        }
+    }
+    function artSetStyle(v) {
+        const el = document.getElementById('scene-style'); if (!el || el.value === v) { artButtons(); return; }
+        el.value = v; el.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function artButtons() { const v = document.getElementById('scene-style')?.value; document.querySelectorAll('[data-style-set]').forEach(b => { const on = b.dataset.styleSet === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    function artPlay(on) {
+        const b = document.getElementById('art-play'), t = document.getElementById('time');
+        if (artPlaying) { clearInterval(artPlaying); artPlaying = null; }
+        if (b) b.textContent = on ? '■' : '▶';
+        if (!on) { if (t) t.dispatchEvent(new Event('input', { bubbles: true })); return; }
+        artPlaying = setInterval(() => {
+            if (!artOn()) { artPlay(false); return; }
+            let h = (parseFloat(t.value) || 6) + 0.25; if (h > 18.5) h = 6; t.value = h; artSunAt(h);
+            const d = document.getElementById('d-time'), n = document.getElementById('time-num'), h1 = parseFloat(t.value); if (d) d.innerText = formatLocalTime(h1); if (n) n.value = h1.toFixed(2).replace(/\.00$/, '');
+        }, 140);
+    }
+    function artSetup() {
+        const el = document.getElementById('scene-style'); if (!el) return;
+        let was = el.value;
+        el.addEventListener('change', () => {
+            const real = el.value === 'real'; artButtons(); if (!real && artPlaying) artPlay(false);
+            controls.maxPolarAngle = real ? Math.PI * 0.497 : Math.PI; artRebuild();
+            if (was !== el.value) { was = el.value; if (artOn()) artView('all'); else setCameraPreset('perspective'); }
+        });
+        document.querySelectorAll('[data-style-set]').forEach(b => b.addEventListener('click', () => artSetStyle(b.dataset.styleSet)));
+        document.querySelectorAll('[data-art-view]').forEach(b => b.addEventListener('click', () => artView(b.dataset.artView)));
+        ['art-frame', 'art-crops', 'art-people'].forEach(id => document.getElementById(id)?.addEventListener('change', artApplyLayers));
+        document.getElementById('art-play')?.addEventListener('click', () => artPlay(!artPlaying));
+        document.getElementById('art-png')?.addEventListener('click', () => { if (artOn()) downloadDataUrl(artImage(2400), 'AgriPV_3D_view.png'); });
+        document.getElementById('language-mode')?.addEventListener('change', () => setTimeout(artRebuild, 0));
+        if (document.fonts && document.fonts.load) document.fonts.load("600 14px 'IBM Plex Sans Thai'", 'ก').then(() => { if (artOn()) artRebuild(); }).catch(() => {});
+        artButtons();
+    }
+    // ART:END
 
     // v83 WebGL stability helpers. Repeated redraws create many geometries/materials;
     // always dispose them before removing objects from the scene to prevent context loss.
@@ -7974,13 +8529,14 @@ window.startAgriPV = function() {
         const dimsA = getOrientationDims(orientA, modL, modW);
         const panelThickness = parseFloat(document.getElementById('mod-t')?.value || '0') / 1000;
         const structType = document.getElementById('struct-type').value;
-        const projA = getProjectedDepthForTilt(dimsA.depth * modYA, panelThickness, tiltA, structType);
+        readModuleGaps();   // V180: the table depth includes the gaps between its modules
+        const projA = getProjectedDepthForTilt(tableDepthFor(dimsA.depth, modYA), panelThickness, tiltA, structType);
         let projB = projA;
         if (isDualLayoutEnabled()) {
             const orientB = getLayoutBOrientation(orientA);
             const modYB = getLayoutBModY(modYA);
             const dimsB = getOrientationDims(orientB, modL, modW);
-            projB = getProjectedDepthForTilt(dimsB.depth * modYB, panelThickness, getLayoutBTilt(), structType);
+            projB = getProjectedDepthForTilt(tableDepthFor(dimsB.depth, modYB), panelThickness, getLayoutBTilt(), structType);
         }
         return Math.max(projA, projB);
     }
@@ -8011,6 +8567,17 @@ window.startAgriPV = function() {
         document.getElementById('pitch-num').value = val; document.getElementById('pitch').value = val;
         const newSp = Math.max(0, val - depthNow).toFixed(3);
         document.getElementById('spacing-num').value = newSp; document.getElementById('spacing').value = newSp; scheduleUpdate();
+    }
+    // V180: a project file keeps the pitch it was saved with (the change events of the loading set the row spacing from it).
+    // Files saved before V180 hold a row spacing without the module gaps: say that it changed.
+    function pitchRestore(c) {
+        const pt = parseFloat(document.getElementById('pitch-num').value), was = parseFloat(c['spacing-num']), sp = document.getElementById('spacing-num'), d = getProjectedDepth();
+        if (!isFinite(was) || !isFinite(pt) || pt < d) return;
+        sp.value = document.getElementById('spacing').value = (pt - d).toFixed(3);
+        showPitchOverlapWarning(null);
+        if (Math.abs(was - parseFloat(sp.value)) < 0.0016) return;
+        showPitchOverlapWarning(pt, d); const w = document.getElementById('pitch-overlap-warn');      // under the row spacing; it goes when the pitch or the spacing is changed
+        if (w) w.textContent = artL(`ไฟล์นี้บันทึกก่อน V180: ปรับระยะห่างแถวจาก ${was} เป็น ${sp.value} ม. ให้ตรงกับ pitch ${pt} ม. ผลคำนวณอาจต่างจากเดิมเล็กน้อย`, `File saved before V180: row spacing changed from ${was} to ${sp.value} m to match the pitch of ${pt} m. Results may differ slightly.`);
     }
     function syncSpacingToPitch(val) {
         if(val === "" || isNaN(val)) return;
@@ -8088,7 +8655,7 @@ window.startAgriPV = function() {
             }, 50);
         });
     }
-    ['orient', 'orient-b', 'mod-l', 'mod-w', 'mod-y', 'mody-num', 'mod-y-b', 'mody-b-num', 'spacing-b', 'spacing-b-num', 'tilt', 'tilt-num', 'tilt-b', 'tilt-b-num', 'design-mode', 'dual-layout-enable', 'dual-layout-pattern', 'struct-type', 'gable-ridge-gap', 'gable-ridge-gap-num', 'gable-eave-gap', 'gable-eave-gap-num'].forEach(id => {
+    ['mod-gap-y', 'orient', 'orient-b', 'mod-l', 'mod-w', 'mod-y', 'mody-num', 'mod-y-b', 'mody-b-num', 'spacing-b', 'spacing-b-num', 'tilt', 'tilt-num', 'tilt-b', 'tilt-b-num', 'design-mode', 'dual-layout-enable', 'dual-layout-pattern', 'struct-type', 'gable-ridge-gap', 'gable-ridge-gap-num', 'gable-eave-gap', 'gable-eave-gap-num'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
             const resync = () => { syncPitchToSpacing(document.getElementById('pitch-num').value); };
@@ -8657,7 +9224,8 @@ window.startAgriPV = function() {
         { name: 'ALLSKY_SFC_PAR_DIFF', key: 'parDiff',  label: 'PAR แสงกระจาย' },
         { name: 'ALLSKY_SFC_PAR_DIRH', key: 'parDir',   label: 'PAR แสงตรง' },
         { name: 'CLRSKY_SFC_PAR_TOT',  key: 'parClear', label: 'PAR ท้องฟ้าโปร่ง' },
-        { name: 'ALLSKY_SRF_ALB',      key: 'albedo',   label: 'อัลบีโดพื้นผิว' }
+        { name: 'ALLSKY_SRF_ALB',      key: 'albedo',   label: 'อัลบีโดพื้นผิว' },
+        { name: 'RH2M',                key: 'rh',       label: 'ความชื้นสัมพัทธ์ (RH2M)' }   // V177: evaporation of the canal
     ];
 
     async function powerProbeOptional(data) {
@@ -8963,7 +9531,7 @@ window.startAgriPV = function() {
                 }
             } else out.push(b);
         });
-        return out.slice(0, 5000);
+        return out.concat(canalBoxes()).slice(0, 5000);   // V177: + the banks of the canal
     }
     // corners in the layout frame; the rotation follows THREE's rotation.y so the polygons match the meshes
     function obstacleCorners(b) {
@@ -8996,10 +9564,13 @@ window.startAgriPV = function() {
         const boxes = obstacleBoxes(), st = document.getElementById('obstacle-status');
         if (st) st.textContent = boxes.length ? `${boxes.length.toLocaleString()} ${agriPVLanguageMode === 'en' ? 'boxes in the model' : 'กล่องในแบบจำลอง (boxes)'}`
             + ` · ${agriPVLanguageMode === 'en' ? 'faces with reflectance > 0 reflect light onto the crop and the sensors (one bounce)' : 'ผิวที่มีค่าสะท้อน > 0 สะท้อนแสงลงพืชและเซ็นเซอร์ (Reflected light, one bounce)'}` : '';
+        canalAfterBuild();   // V177: water surface of the canal (display only)
         if (!boxes.length) return;
         const mat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9, metalness: 0 });
+        const canalMat = new THREE.MeshStandardMaterial({ color: 0x9c8462, roughness: 0.95, metalness: 0 });   // V177: banks
+        const deckMat = new THREE.MeshStandardMaterial({ color: 0x8a949c, roughness: 0.6, metalness: 0.3 });     // V178: deck beams and posts
         boxes.forEach(b => {
-            const m = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), mat);
+            const m = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), b.deck ? deckMat : b.canal ? canalMat : mat);
             m.position.set(b.x, b.y0 + b.h / 2, b.z); m.rotation.y = b.rot * Math.PI / 180;
             m.castShadow = true; m.receiveShadow = true; m.userData.isObstacle = true; m.userData.rho = b.rho;
             projectGroup.add(m); obstacleMeshes.push(m);
@@ -9170,6 +9741,17 @@ window.startAgriPV = function() {
         const v = r.zones[zone] || r.zones.All; return v ? v[m] || 0 : 0;
     }
 
+    // Canal mode (Canal-PV) is part of the Full edition only.
+    function canalOn() { return false; }
+    function canalBoxes() { return []; }
+    function canalInWater() { return false; }
+    function canalAfterBuild() {}
+    function canalPrm(prm) { return prm; }
+    function canalUISetup() {}
+    function canalDeckActive() { return false; }
+    function canalDeckKeep() { return true; }
+    function canalDeckPrepare() {}
+
     function nearbyPanelMeshes(cWorld, radius) {
         const p = new THREE.Vector3(), r2 = radius * radius;
         return panelMeshes.filter(m => { m.getWorldPosition(p); const dx = p.x - cWorld.x, dz = p.z - cWorld.z; return dx * dx + dz * dz <= r2; }).concat(obstacleMeshes);   // V172
@@ -9221,7 +9803,7 @@ window.startAgriPV = function() {
         }
         const norm = o => { const s = o.wsum || 1; return { sky: o.sky / s, Brown: o.Brown / s, Green: o.Green / s, Cyan: o.Cyan / s, Aperture: o.Aperture / s, panel: o.panel / s }; };
         // Per zone keep an evenly spaced subset of hit points for the (costlier) light-availability tests.
-        const cap = panelMeshes.length > 600 ? 6 : 14;
+        const cap = pvFineSampling() ? 1e9 : 14;   // V181: every point seen above 600 modules (was 6 per zone)
         const bucket = arr => { const out = {}; PV_ZONES.forEach(z => { const a = arr.filter(h => h.zone === z); const k = Math.max(1, Math.ceil(a.length / cap)); out[z] = a.filter((_, i) => i % k === 0); }); return out; };
         const azDeg = (Math.hypot(nUp.x, nUp.z) > 1e-6) ? Math.atan2(nUp.x, nUp.z) * 180 / Math.PI : null;
         return { front: norm(front), rear: norm(rear), samples: { front: bucket(hitsF), rear: bucket(hitsR) },
@@ -9257,9 +9839,15 @@ window.startAgriPV = function() {
             return ws > 0 ? vs / ws : 1;
         };
         const out = { front: {}, rear: {}, rearBeam: new Array(12).fill(1) };
+        const fs = pvFineSampling(), T = fs && pvBuildTracer(), me = projectGroup.matrixWorld.elements.slice(), fsun = fs && pvSunSteps(lat, fs.dt);   // V181
         ['front', 'rear'].forEach(side => PV_ZONES.forEach(z => {
             const pts = ((vfs.samples || {})[side] || {})[z] || [];
             if (!pts.length) { out[side][z] = null; return; }
+            if (fs) {
+                let w = 0, v = 0; const b = new Float64Array(12), bw = new Float64Array(12);
+                pts.forEach((q, k) => { const L = pvPointLight(T, me, q.x, q.z, fsun, fs, k); w += q.w; v += q.w * L.S; for (let m = 0; m < 12; m++) { b[m] += q.w * L.B[m]; bw[m] += q.w * L.W[m]; } });
+                out[side][z] = { S: w > 0 ? v / w : 1, B: Array.from(b, (x, m) => bw[m] > 0 ? x / bw[m] : 1) }; return;
+            }
             let wS = 0, sS = 0; const bN = new Array(12).fill(0);
             pts.forEach(p => {
                 const o = projectGroup.localToWorld(new THREE.Vector3(p.x, 0.08, p.z));
@@ -9454,6 +10042,16 @@ window.startAgriPV = function() {
     // Light received by selected cells: SVF (diffuse) and clear-sky-weighted beam availability per month.
     function pvCellLight(field, sel, lat) {
         projectGroup.updateMatrixWorld(true);
+        const fs = pvFineSampling();                                            // V181
+        if (fs) {
+            const T = pvBuildTracer(), me = projectGroup.matrixWorld.elements.slice(), sun = pvSunSteps(lat, fs.dt), B = new Map(), S = new Map(), P = new Map();
+            const zoneAt = (x, z) => { const q = classifyGroundZoneAtPoint(x, z, field.totalW, field.totalD, field.offsetZ); return PV_ZONES.includes(q) ? q : 'Green'; };
+            sel.forEach((i, k) => {
+                const p = pvCellParts(T, me, field.cells[i], sun, fs, zoneAt, 7 * k); P.set(i, p);
+                S.set(i, p.reduce((a, e) => a + e.f * e.S, 0)); B.set(i, Array.from({ length: 12 }, (_, m) => p.reduce((a, e) => a + e.f * e.B[m], 0)));
+            });
+            return { B, S, P };
+        }
         let rMax = 0;
         sel.forEach(i => { const c = field.cells[i]; rMax = Math.max(rMax, Math.hypot(c.x - field.cLoc.x, c.z - field.cLoc.z)); });
         const near = nearbyPanelMeshes(projectGroup.localToWorld(new THREE.Vector3(field.cLoc.x, 0, field.cLoc.z)), rMax + 30);
@@ -9532,7 +10130,7 @@ window.startAgriPV = function() {
             const N = field.cells.length, wgt = new Float64Array(N);
             sides.forEach(sd => { for (let i = 0; i < N; i++) wgt[i] = Math.max(wgt[i], vf[sd.key].front[i] + vf[sd.key].rear[i]); });
             const order = Array.from({ length: N }, (_, i) => i).sort((a, b) => wgt[b] - wgt[a]);
-            const total = wgt.reduce((a, b) => a + b, 0), cap = panelMeshes.length > 600 ? 200 : 350;
+            const total = wgt.reduce((a, b) => a + b, 0), cap = pvFineSampling() ? 1500 : 350;   // V181: was 200 above 600 modules
             const sel = []; let cum = 0;
             for (const i of order) { if (sel.length >= cap || cum >= 0.98 * total || wgt[i] <= 0) break; sel.push(i); cum += wgt[i]; }
             const light = pvCellLight(field, sel, lat);
@@ -9560,6 +10158,8 @@ window.startAgriPV = function() {
                 const cb = new Array(12).fill(0); let cd = 0;
                 for (let i = 0; i < N; i++) {
                     const F = v[side][i]; if (F <= 0) continue;
+                    const parts = cf.light.P && cf.light.P.get(i);               // V181: every zone of the cell with its own albedo and light
+                    if (parts) { parts.forEach(e => { const r = F * za[e.zone] * e.f; for (let m = 0; m < 12; m++) cb[m] += r * e.B[m]; cd += r * e.S; }); continue; }
                     const rho = za[cells[i].zone], b = Bof(i);
                     for (let m = 0; m < 12; m++) cb[m] += F * rho * b[m];
                     cd += F * rho * Sof(i);
@@ -9602,7 +10202,7 @@ window.startAgriPV = function() {
         const { cd, res, prm } = run;
         const cf = cd.cf, cells = cf.field.cells, keys = Object.keys(cf.vf);
         return cells.map((c, i) => {
-            const b = cd.Bof(i), s = cd.Sof(i), rho = prm.zoneAlb[c.zone];
+            const b = cd.Bof(i), s = cd.Sof(i), parts = cf.light.P && cf.light.P.get(i), rho = parts ? parts.reduce((a, e) => a + e.f * prm.zoneAlb[e.zone], 0) : prm.zoneAlb[c.zone];   // V181: mean albedo of the cell
             let gAnn = 0;
             for (let m = 0; m < 12; m++) { const mo = res.months[m]; if (mo && mo.hb != null) gAnn += mo.hb * b[m] + mo.hd * s; }
             const row = { i, x: c.x, z: c.z, zone: c.zone, area: c.area, rho, svf: s, beam: b.reduce((a, v) => a + v, 0) / 12, gAnn, sides: {} };
@@ -9663,6 +10263,33 @@ window.startAgriPV = function() {
         pvModuleColorOff();
         cachedModGeom = null; cachedModSun = null; lastPVModuleRun = null;
         const t = document.getElementById('pv-mod-tools'); if (t) t.style.display = 'none';
+    }
+
+    // V181: finer ground sampling for large arrays. k x k points per ground cell; every point takes every n-th time step (its own start) and
+    // turns the sky directions, so the points of a cell together cover all steps. null = one point at the cell centre (600 modules or fewer).
+    const PV_FINE_MIN = 600;
+    function pvFineSampling() { return panelMeshes.length > PV_FINE_MIN ? { k: 3, dt: 0.5, every: 9, skyAlt: 4, skyAzi: 4 } : null; }
+    // Sky view factor and monthly beam availability at local ground point (x, z); p = number of the point.
+    function pvPointLight(T, me, x, z, sun, fs, p) {
+        const ox = me[0] * x + me[4] * 0.08 + me[8] * z + me[12], oy = me[1] * x + me[5] * 0.08 + me[9] * z + me[13], oz = me[2] * x + me[6] * 0.08 + me[10] * z + me[14];
+        const turn = (p * 0.6180339887) % 1, lift = (p * 0.7548776662) % 1; let ws = 0, vs = 0;
+        for (let i = 0; i < fs.skyAlt; i++) {
+            const a = (i + (fs.k > 1 ? lift : 0.5)) / fs.skyAlt * Math.PI / 2, ca = Math.cos(a), w = Math.sin(a) * ca;
+            for (let j = 0; j < fs.skyAzi; j++) { const az = (j + turn) / fs.skyAzi * 2 * Math.PI; ws += w; if (pvTrace(T, ox, oy, oz, ca * Math.sin(az), Math.sin(a), ca * Math.cos(az), Infinity, -1, true) === Infinity) vs += w; }
+        }
+        const B = new Float64Array(12), W = new Float64Array(12);
+        for (let m = 0; m < 12; m++) { const arr = sun.months[m]; for (let q = p % fs.every; q < arr.length; q += fs.every) { const t = arr[q]; W[m] += t.shape; if (pvTrace(T, ox, oy, oz, t.dx, t.dy, t.dz, Infinity, -1, true) === Infinity) B[m] += t.shape; } }
+        return { S: ws > 0 ? vs / ws : 1, V: vs, Vw: ws, B, W };
+    }
+    // Light of one cell split by ground zone: [{ zone, f, S, B[12] }], f = share of the points in the zone (zoneAt: point -> zone key).
+    function pvCellParts(T, me, c, sun, fs, zoneAt, seed) {
+        const parts = new Map(), n = fs.k * fs.k;
+        for (let a = 0; a < fs.k; a++) for (let b = 0; b < fs.k; b++) {
+            const x = c.x + ((a + 0.5) / fs.k - 0.5) * c.w, z = c.z + ((b + 0.5) / fs.k - 0.5) * c.d, key = zoneAt(x, z), L = pvPointLight(T, me, x, z, sun, fs, seed + a * fs.k + b);
+            let e = parts.get(key); if (!e) parts.set(key, e = { zone: key, n: 0, V: 0, Vw: 0, B: new Float64Array(12), W: new Float64Array(12) });
+            e.n++; e.V += L.V; e.Vw += L.Vw; for (let m = 0; m < 12; m++) { e.B[m] += L.B[m]; e.W[m] += L.W[m]; }
+        }
+        return [...parts.values()].map(e => ({ zone: e.zone, f: e.n / n, S: e.Vw > 0 ? e.V / e.Vw : 1, B: Array.from(e.B, (v, m) => e.W[m] > 0 ? v / e.W[m] : 1) }));
     }
 
     // ---- plate ray tracer ---------------------------------------------------
@@ -9900,7 +10527,7 @@ window.startAgriPV = function() {
             }
             months.push(arr);
         }
-        return { dt, months, S: idx };
+        return { dt, months, S: idx, lat };
     }
 
     // Light received by every ground cell that any module sees: SVF and monthly beam availability.
@@ -9912,11 +10539,29 @@ window.startAgriPV = function() {
         const svfDirs = [];
         for (let i = 0; i < 4; i++) { const a = (i + 0.5) / 4 * Math.PI / 2; for (let j = 0; j < 12; j++) { const az = (j + 0.5) / 12 * 2 * Math.PI; svfDirs.push({ dx: Math.cos(a) * Math.sin(az), dy: Math.sin(a), dz: Math.cos(a) * Math.cos(az), w: Math.sin(a) * Math.cos(a) }); } }
         const me = F.me, ZI = { Brown: 0, Green: 1, Cyan: 2, Aperture: 3 };
+        const fs = pvFineSampling();                                            // V181
+        if (fs) {
+            const fsun = pvSunSteps(sun.lat, fs.dt), SZ = new Float32Array(F.N * 5), BZ = new Float32Array(F.N * 60);   // light x share of the cell, per zone
+            const zoneAt = (x, z) => { if (canalInWater(x, z)) return 4; const q = classifyGroundZoneAtPoint(x, z, F.totalW, F.totalD, F.offsetZ); return (q in ZI) ? ZI[q] : 1; };
+            for (let k = 0; k < idxs.length; k++) {
+                const c = idxs[k], cell = getFixedGridCell(F.bounds, F.spec.grid, Math.floor(c / F.spec.nz), c % F.spec.nz);
+                S[c] = 0; for (let m = 0; m < 12; m++) B[c * 12 + m] = 0;
+                let fMax = 0;
+                pvCellParts(T, me, cell, fsun, fs, zoneAt, 7 * k).forEach(e => {
+                    if (e.f > fMax) { fMax = e.f; F.zoneIdx[c] = e.zone; }
+                    S[c] += SZ[c * 5 + e.zone] = e.f * e.S;
+                    for (let m = 0; m < 12; m++) B[c * 12 + m] += BZ[(c * 5 + e.zone) * 12 + m] = e.f * e.B[m];
+                });
+                if (k % 40 === 39) await prog((k + 1) / idxs.length);
+            }
+            return { S, B, SZ, BZ, cells: idxs.length, points: fs.k * fs.k };
+        }
         for (let k = 0; k < idxs.length; k++) {
             const c = idxs[k], ix = Math.floor(c / F.spec.nz), iz = c % F.spec.nz;
             const cell = getFixedGridCell(F.bounds, F.spec.grid, ix, iz);
             const zone = classifyGroundZoneAtPoint(cell.x, cell.z, F.totalW, F.totalD, F.offsetZ);
             F.zoneIdx[c] = (zone in ZI) ? ZI[zone] : 1;
+            if (canalInWater(cell.x, cell.z)) F.zoneIdx[c] = 4;   // V177: water of the canal
             const ox = me[0] * cell.x + me[4] * 0.08 + me[8] * cell.z + me[12];
             const oy = me[1] * cell.x + me[5] * 0.08 + me[9] * cell.z + me[13];
             const oz = me[2] * cell.x + me[6] * 0.08 + me[10] * cell.z + me[14];
@@ -9987,12 +10632,18 @@ window.startAgriPV = function() {
         const Pac0 = 1 / dcac, Pdc0inv = Pac0 / etaNom, cover = prm.cover || 'glass', hay = prm.transpo === 'hay';
         const inv = prm.inverter || pvMakeInverter(prm, 1);      // V137: Dobos (2014) or datasheet inverter
         const ghiFactor = (clim.ghiUnit && clim.ghiUnit.factor) ? clim.ghiUnit.factor : 1;
-        const za = prm.zoneAlb, rhoZ = [za.Brown, za.Green, za.Cyan, za.Aperture], rhoOpen = za.Green;
+        const za = prm.zoneAlb, rhoZ = [za.Brown, za.Green, za.Cyan, za.Aperture, za.Water != null ? za.Water : za.Green], rhoOpen = za.Open != null ? za.Open : za.Green;   // V177: canal water cells and open ground
         // Per-module ground-reflection coefficients: Σ F·ρ·B (per month) and Σ F·ρ·SVF (+ open ground beyond the field).
         const cbF = new Float64Array(M * 12), cdF = new Float64Array(M), cbR = new Float64Array(M * 12), cdR = new Float64Array(M);
+        let rS = null, rB = null;                                                // V181: albedo x light of every cell, summed over its zones
+        if (L.SZ) {
+            rS = new Float64Array(F.N); rB = new Float64Array(F.N * 12);
+            for (let c = 0; c < F.N; c++) if (G.need[c]) for (let z = 0; z < 5; z++) { rS[c] += rhoZ[z] * L.SZ[c * 5 + z]; for (let m = 0; m < 12; m++) rB[c * 12 + m] += rhoZ[z] * L.BZ[(c * 5 + z) * 12 + m]; }
+        }
         const fillCoef = (hits, bey, cb, cd, i) => {
             let d = bey * rhoOpen; for (let m = 0; m < 12; m++) cb[i * 12 + m] = bey * rhoOpen;
             for (let k = 0; k < hits.cells.length; k++) {
+                if (rS) { const c = hits.cells[k], w = hits.w[k]; d += w * rS[c]; for (let m = 0; m < 12; m++) cb[i * 12 + m] += w * rB[c * 12 + m]; continue; }
                 const c = hits.cells[k], w = hits.w[k] * rhoZ[F.zoneIdx[c]];
                 d += w * L.S[c];
                 for (let m = 0; m < 12; m++) cb[i * 12 + m] += w * L.B[c * 12 + m];
@@ -11300,7 +11951,7 @@ window.startAgriPV = function() {
 
     function readPVEnergyInputs() {
         const num = (id, d) => { const v = parseFloat(document.getElementById(id)?.value); return isFinite(v) ? v : d; };
-        return {
+        return canalPrm({                                   // V177: canal mode replaces the zone albedos
             lat: num('lat', 16.74),
             tilt: num('tilt-num', 15),
             azimuth: num('p-azi', 0),
@@ -11321,7 +11972,7 @@ window.startAgriPV = function() {
             dayModel: document.getElementById('pv-daymodel')?.value || 'dist5',
             invDS: readInverterInputs(),
             cover: (PV_MODULE_TYPES[document.getElementById('pv-module-type')?.value] || PV_MODULE_TYPES.standard).cover
-        };
+        });
     }
 
     function getInstalledCapacityKW() {
@@ -11601,6 +12252,7 @@ window.startAgriPV = function() {
     }
 
     function isPanelPresent(mx, my, isCheckerboard, checkerShiftMode, rowOffset = 0, sideOffset = 0) {
+        if (canalDeckActive() && !canalDeckKeep(mx, my, rowOffset)) return false;   // V178: deck over the canal
         if (!isCheckerboard) return true;
 
         // repeat_gable:
@@ -12929,7 +13581,8 @@ window.startAgriPV = function() {
         thermal:   ['#ffffff', '#f59e0b', '#b91c1c'],
         viridis:   ['#fde725', '#21918c', '#440154'],
         bluered:   ['#2563eb', '#f8fafc', '#dc2626'],
-        traffic:   ['#16a34a', '#facc15', '#dc2626']
+        traffic:   ['#16a34a', '#facc15', '#dc2626'],
+        sunshade:  ['#fde047', '#2a9d8f', '#1e2a5a']   // V179
     };
 
     function applyHeatmapColorPreset(name) {
@@ -12999,7 +13652,7 @@ window.startAgriPV = function() {
         const projectName = (document.getElementById('project-name')?.value || '').trim();
         return {
             app: 'Agri-PV Geometric Simulator',
-            version: 'v176.0',
+            version: 'v182.0',
             projectName,
             savedAt: new Date().toISOString(),
             theme: (typeof agriPVThemeMode !== 'undefined') ? agriPVThemeMode : 'dark',
@@ -13099,6 +13752,7 @@ window.startAgriPV = function() {
         refreshHeatmapColors();
         updateZoneLegendSwatches();
         heatmapComputeRequested = document.getElementById('heatmap-enable')?.value === 'true';
+        pitchRestore(controls);   // V180
         if (typeof obstacleRender === 'function') obstacleRender();   // V172
         if (typeof calcPresetSync === 'function') calcPresetSync();   // V165: label the loaded options
         update();
@@ -13136,7 +13790,7 @@ window.startAgriPV = function() {
 
     // Render on demand so the WebGL back-buffer is current, then read it back as a PNG.
     function captureViewportDataUrl() {
-        try { renderer.render(scene, camera); } catch (e) {}
+        try { if (artOn()) return artImage(); renderView(); } catch (e) {}   // V179
         return renderer.domElement.toDataURL('image/png');
     }
 
@@ -14668,7 +15322,9 @@ window.startAgriPV = function() {
     function heatmapJobSignature() {
         const els = [...document.querySelectorAll('[data-section="site"] input, [data-section="site"] select, [data-section="geom"] input, [data-section="geom"] select, '
             + '[data-section="panel"] input, [data-section="panel"] select, [data-section="time"] input, [data-section="time"] select, [data-section="adv"] input, [data-section="adv"] select')];
-        ['heatmap-grid', 'heatmap-step', 'spatial-method', 'calc-strategy', 'month', 'obstacles-json'].forEach(id => { const e = document.getElementById(id); if (e) els.push(e); });
+        ['heatmap-grid', 'heatmap-step', 'spatial-method', 'calc-strategy', 'month', 'obstacles-json',   // V177: + the canal inputs
+         'canal-enable', 'canal-bearing', 'canal-width', 'canal-freeboard', 'canal-slope', 'canal-bank', 'canal-offset', 'canal-alb-water', 'canal-alb-bank',
+         'canal-deck', 'canal-deck-extra', 'canal-deck-beams', 'canal-deck-post', 'canal-length'].forEach(id => { const e = document.getElementById(id); if (e) els.push(e); });
         return els.filter(e => e.id && e.id !== 'time').map(e => e.id + '=' + e.value).join('|');
     }
     function heatmapCancel(silent) {
@@ -14737,7 +15393,7 @@ window.startAgriPV = function() {
         heatmapClickMouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         heatmapClickMouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
-        heatmapClickRaycaster.setFromCamera(heatmapClickMouse, camera);
+        heatmapClickRaycaster.setFromCamera(heatmapClickMouse, camera); artFixRay(heatmapClickRaycaster);   // V179
         const hits = heatmapClickRaycaster.intersectObjects(heatmapGroup.children, false);
         if (!hits || hits.length === 0) return;
 
@@ -14914,7 +15570,8 @@ window.startAgriPV = function() {
         renderSunPaths();
 
         baseGround.geometry.dispose(); baseGround.geometry = new THREE.PlaneGeometry(Math.max(0.1, totalW), Math.max(0.1, totalD));
-        baseGround.position.set(0, 0, offsetZ); 
+        baseGround.position.set(0, 0, offsetZ);
+        canalDeckPrepare(rowInfos, modX, numCols);   // V178: deck over the canal (needs the rows and the field)
 
         for(let c = 0; c < numCols - 1; c++) {
             if(gap > 0) {
@@ -15224,6 +15881,8 @@ window.startAgriPV = function() {
         computeAndDrawHeatmap();
         renderZoneOverlay(totalW, totalD, offsetZ);
         drawDimensionLines(totalW, totalD, offsetZ, rowInfos, { isGable, columnGap: gap, numCols, maxPW });
+        try { artSetContext({ rows: rowInfos, numCols, maxPW, gap, modX, modT: modT_m, isGable, totalW, totalD, offsetZ, baseHeight, tiltR, bifacial: isBifacial, kWp: capacityKW }); }   // V179
+        catch (e) { console.error('Realistic view:', e); }
         applyHeatmapDisplayControls();
 
         if (tableComputeRequested) {
@@ -15408,7 +16067,7 @@ window.startAgriPV = function() {
             if (!proceed) return;
         }
 
-        let csvContent = "\uFEFFAgri-PV Geometric Simulator v176.0\nรายงานผลการวิเคราะห์อัตราร่มเงา (Shading Analysis Report)\nActual finite layout + solar time correction + Brown Zone ground-footprint method + hybrid spatial method\n";
+        let csvContent = "\uFEFFAgri-PV Geometric Simulator v182.0\nรายงานผลการวิเคราะห์อัตราร่มเงา (Shading Analysis Report)\nActual finite layout + solar time correction + Brown Zone ground-footprint method + hybrid spatial method\n";
         csvContent += `วันที่ส่งออก: ${new Date().toLocaleString(agriPVLanguageMode === 'en' ? 'en-GB' : 'th-TH')}\n\n`;
         
         const structTypeEl = document.getElementById('struct-type');
@@ -15638,7 +16297,7 @@ window.startAgriPV = function() {
         if (agriPVWebGLContextLost) return;
         try {
             controls.update();
-            renderer.render(scene, camera);
+            renderView();   // V179
         } catch (err) {
             agriPVWebGLContextLost = true;
             console.error('Agri-PV render error:', err);
@@ -15666,6 +16325,7 @@ window.startAgriPV = function() {
     initializeTablePlaceholders();
     setupCollapsibleControl('gable-clearance-controls', 'gable-clearance-toggle', 'agriPVGableClearanceCollapsed', true);
     setupCollapsibleControl('obstacle-controls', 'obstacle-toggle', 'agriPVObstacleCollapsed', true);   // V172
+    canalUISetup();   // V177
     obstacleUISetup();
     setupCollapsibleControl('dual-layout-controls', 'dual-layout-toggle', 'agriPVDualLayoutCollapsed', true);
     setupCollapsibleControl('project-boundary-controls', 'project-boundary-toggle', 'agriPVProjectBoundaryCollapsed', true);
@@ -15944,7 +16604,7 @@ window.startAgriPV = function() {
             if (!sensorPlaceMode || !down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || !baseGround) return;
             const rect = renderer.domElement.getBoundingClientRect();
             mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1; mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-            ray.setFromCamera(mouse, camera);
+            ray.setFromCamera(mouse, camera); artFixRay(ray);   // V179
             const hit = ray.intersectObject(baseGround, false);
             if (!hit || !hit.length) return;
             const p = projectGroup.worldToLocal(hit[0].point.clone());
@@ -15953,6 +16613,7 @@ window.startAgriPV = function() {
         sensorRenderTable();
     }
     setupSensorPanel();
+    artSetup();   // V179
 
     // ==========================================================================
     // V165: calculation presets. One selector sets every resolution option of the ground shading, crop light and
@@ -16235,7 +16896,7 @@ window.startAgriPV = function() {
         out.innerHTML = BANNER + '<div class="ed-mock">' + MOCK_OUT + '</div>';
         document.querySelectorAll('#econ-inputs .energy-card, #report-builder-card').forEach(c => { c.classList.add('ed-locked'); });
         const rep = document.querySelector('.results-pane[data-step="report"]'); if (rep) rep.insertAdjacentHTML('afterbegin', BANNER);
-        ['save-heatmap-image', 'save-heatmap-12months', 'export-heatmap-csv', 'export-heatmap-geotiff', 'export-panel-footprint', 'pv-cell-csv', 'pv-mod-csv', 'generate-report-btn', 'export-csv', 'export-sf-latband-csv', 'export-sf-asc-month', 'export-sf-geotiff-month', 'power-raster-export', 'hm-pv-save', 'econ-csv', 'load-template', 'sensor-export-csv'].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.add('ed-lock-btn'); b.dataset.ed = FULL_EN; b.title = FULL_EN; } });
+        ['save-heatmap-image', 'save-heatmap-12months', 'export-heatmap-csv', 'export-heatmap-geotiff', 'export-panel-footprint', 'pv-cell-csv', 'pv-mod-csv', 'generate-report-btn', 'export-csv', 'export-sf-latband-csv', 'export-sf-asc-month', 'export-sf-geotiff-month', 'power-raster-export', 'hm-pv-save', 'econ-csv', 'load-template', 'sensor-export-csv', 'art-png'].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.add('ed-lock-btn'); b.dataset.ed = FULL_EN; b.title = FULL_EN; } });
         document.querySelectorAll('.step-tab[data-step="econ"] .lbl, .step-tab[data-step="report"] .lbl').forEach(l => {
             if (!l.parentNode.querySelector('.ed-tag')) l.insertAdjacentHTML('afterend', '<span class="ed-tag">' + FULL_EN + '</span>'); });
         return true;
